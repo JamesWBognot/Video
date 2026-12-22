@@ -1,0 +1,14 @@
+"""Slices of takes we already have, so a line can be split or repeated without recording it again."""
+import json,subprocess
+V='/home/user/out/voice/'
+def cut(src,new,a,b):
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(a),'-t',str(b-a),'-i',V+src+'.mp3','-af',f'afade=t=in:d=0.01,afade=t=out:st={b-a-.04:.2f}:d=0.04',V+new+'.mp3'],check=True)
+    json.dump([(w,round(x-a,2),round(y-a,2)) for w,x,y in json.load(open(V+src+'.words.json')) if a<=x<b],open(V+new+'.words.json','w'))
+    al=json.load(open(V+src+'.json'))['alignment']; tag=0; c=[]; s=[]; e=[]
+    for q,x,y in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
+        if q=='[': tag=1
+        if tag: tag=q!=']'; continue
+        if a<=x<b: c.append(q); s.append(x-a); e.append(y-a)
+    json.dump({'alignment':{'characters':c,'character_start_times_seconds':s,'character_end_times_seconds':e}},open(V+new+'.json','w'))
+cut('a1','hia',.08,.78); cut('b2','b2a',0,4.4); cut('b2','b2b',4.5,8.4)
+cut('b5n','b5a',0,6.0); cut('b5','b5b',5.42,8.6)

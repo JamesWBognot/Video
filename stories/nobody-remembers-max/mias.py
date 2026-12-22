@@ -49,10 +49,13 @@ def full(look,x,y,id='mia',body=1,**k):
     k={**k}; rot=k.get('rot',0); bk,bd,h=LOOKS[look](id,x,y); q={**dict(flip=1),**k,**h}; q.pop('id',None)
     f=-1 if q['flip'] else 1; kk=q.get('k',1.1)
     return f'<g transform="translate({x} {y}) scale({f*kk} {kk}) rotate({rot} 0 170)">{bk}</g>'+(g(bd,f'translate({x-770} 0)') if body else '')+head(x,y,id=id,**q)
+def mix(a,b,t): return '#'+''.join(f'{round(int(a[i:i+2],16)*(1-t)+int(b[i:i+2],16)*t):02X}' for i in (1,3,5))
 def pieces(look,x,y,id='mia',**k):
     """hair behind, body (standing at x=0), and head, so a scene can place each one"""
     bk,bd,h=LOOKS[look](id,x,y); q={**dict(flip=1),**k,**h}; f=-1 if q['flip'] else 1; kk=q.get('k',1.1)
     if look=='D': q['blush']='#C2504E'
+    pale=q.pop('pale',0)
+    if pale: q['skin']=mix(q['skin'],'#F4F2F2',pale); q['blush']=mix(q['blush'],'#F4F2F2',pale)
     return f'<g transform="translate({x} {y}) scale({f*kk} {kk}) rotate({k.get("rot",0)} 0 170)">{bk}</g>',g(bd,'translate(-430 -90)'),head(x,y,id=id,**q)
 def small(look):
     """Mia at four, for the photo"""
