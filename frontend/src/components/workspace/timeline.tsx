@@ -3,7 +3,7 @@ import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, us
 import { arrayMove, horizontalListSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { AlertTriangle, Loader2, Minus, Plus } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button, Tip } from "@/components/ui";
 import { fileUrl } from "@/lib/api";
@@ -17,6 +17,9 @@ import { usePlayhead } from "./player";
 export function Timeline() {
   const { p, act, locked, seek } = useWork();
   const [px, setPx] = useState(26);
+  const strip = useRef<HTMLDivElement>(null);
+  // Start with the whole film in view, but never so small that scenes cannot be read.
+  useLayoutEffect(() => { if (strip.current && p.total_seconds) setPx(Math.max(14, Math.min(60, (strip.current.clientWidth - 40) / p.total_seconds))); }, [p.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [order, setOrder] = useState<string[] | null>(null);
   const scenes = useMemo(() => (order ? order.map((id) => p.scenes.find((s) => s.id === id)!).filter(Boolean) : p.scenes), [order, p.scenes]);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
@@ -40,7 +43,7 @@ export function Timeline() {
           <Button variant="ghost" size="icon" aria-label="Zoom in" onClick={() => setPx(Math.min(120, px * 1.4))}><Plus /></Button>
         </span>
       </div>
-      <div className="overflow-x-auto px-4 pb-4">
+      <div ref={strip} className="overflow-x-auto px-4 pb-4">
         <div className="relative" style={{ width: Math.max(width, 200) }}>
           <div className="relative h-6 cursor-pointer" onClick={(e) => seek((e.clientX - e.currentTarget.getBoundingClientRect().left) / px)}>
             {Array.from({ length: Math.floor(p.total_seconds / step) + 1 }, (_, i) => (

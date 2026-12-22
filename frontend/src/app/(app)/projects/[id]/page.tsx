@@ -93,10 +93,10 @@ function Workspace({ p }: { p: Project }) {
           </div>
         )}
         {p.status === "review" && <div className="shrink-0 px-4 pt-3"><Notice>{p.stage === "script" ? "Read the script and change anything you like. Nothing is generated until you approve." : "Check the shot list and change anything you like. Pictures are made after you approve."}</Notice></div>}
-        <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
           <section aria-label="Preview" className="h-[62vh] min-h-0 p-4 lg:h-auto"><Player /></section>
-          <Tabs value={tab} onChange={setTab} className="flex min-h-0 flex-col border-l bg-panel max-lg:border-l-0 max-lg:border-t" tabs={[
-            { value: "scenes", label: "Scenes" }, { value: "script", label: "Script" }, { value: "mix", label: "Sound and look" },
+          <Tabs value={tab} onChange={setTab} className="flex min-h-0 min-w-0 flex-col border-l bg-panel max-lg:border-l-0 max-lg:border-t" tabs={[
+            { value: "scenes", label: "Scenes" }, { value: "script", label: "Script" }, { value: "mix", label: "Style" },
             { value: "quality", label: <>Checks{issues > 0 && <span className="tnum ml-1.5 text-lamp">{issues}</span>}</> },
             { value: "exports", label: "Files" }, { value: "sources", label: "Sources" }, { value: "activity", label: "Log" },
           ]}>

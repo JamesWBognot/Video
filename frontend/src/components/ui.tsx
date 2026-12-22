@@ -157,7 +157,7 @@ export function Confirm({ title, body, action, onConfirm, children }: { title: s
 export function Tabs({ value, onChange, tabs, children, className }: { value: string; onChange: (v: string) => void; tabs: { value: string; label: ReactNode }[]; children: ReactNode; className?: string }) {
   return (
     <T.Root value={value} onValueChange={onChange} className={className}>
-      <T.List className="flex shrink-0 gap-1 overflow-x-auto border-b px-1">
+      <T.List className="flex shrink-0 overflow-x-auto border-b px-1.5">
         {tabs.map((t) => (
           <T.Trigger key={t.value} value={t.value} className="-mb-px whitespace-nowrap border-b-2 border-transparent px-2.5 py-2.5 text-[13px] font-medium text-muted transition-colors hover:text-fg data-[state=active]:border-fg data-[state=active]:text-fg">{t.label}</T.Trigger>
         ))}

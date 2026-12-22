@@ -10,9 +10,13 @@ compare, list, quote). Lists are written as items=1950: First race; 1978: Ground
 `# Title: ...` on the first line names the video. Scenes without directions are designed automatically.
 """
 import re
+from typing import get_args
+
+from .schemas import Camera, Transition
 
 TEMPLATES = ("title", "statement", "stat", "timeline", "compare", "list", "quote")
 KINDS = ("video", "image", "stock")
+CHOICES = {"transition": get_args(Transition), "camera": get_args(Camera), "backdrop": ("speed", "grid", "particles", "rays", "waves")}
 SCENE_KEYS = {"transition", "sfx", "overlay", "camera", "backdrop"}
 STOP = set("a an the of to in on at for and or but is are was were be been it its this that with from by as he she they we you i his her their our your not no so than then into over more most".split())
 CYCLE = ("cut", "slide_up", "cut", "zoom", "cut", "blur")
@@ -43,8 +47,9 @@ def auto_motion(text: str, first: bool) -> dict:
             label = re.sub(rf"\b(in|by|on|and|then)?\s*{y}\b[,:]?", "", part, flags=re.I).strip(" ,.;")
             items.append({"value": y, "label": label[:1].upper() + label[1:60]})
         return {"template": "timeline", "headline": "", "items": items[:4]}
-    m = re.search(r"([$€£]?\d[\d,]*\.?\d*)\s*(%|percent|million|billion|thousand|seconds?|minutes?|hours?|days?|years?|km/h|mph|miles|metres|meters|kg|people|times)?", text)
-    if m and not first and not re.fullmatch(r"(1[5-9]|20)\d\d", m[1]) and m[1].strip("$€£").replace(",", "").replace(".", ""):
+    found = re.finditer(r"([$€£]?\d[\d,]*\.?\d*)\s*(%|percent|million|billion|thousand|seconds?|minutes?|hours?|days?|years?|km/h|mph|miles|metres|meters|kg|people|times)?", text)
+    m = next((x for x in found if not re.fullmatch(r"(1[5-9]|20)\d\d", x[1])), None)  # a lone year is a date, not a statistic
+    if m and not first and m[1].strip("$€£").replace(",", "").replace(".", ""):
         rest = (text[: m.start()] + text[m.end():]).strip(" .,")
         return {"template": "stat", "value": m[1].rstrip(".,"), "unit": (m[2] or "").replace("percent", "%"), "label": " ".join(rest.split()[:14])}
     quote = re.search(r"[“\"]([^”\"]{12,160})[”\"]", text)
@@ -92,14 +97,21 @@ def parse(source: str) -> dict:
         for pair in filter(None, (p.strip() for p in rest.split("|"))):
             key, eq, value = pair.partition("=")
             key, value = key.strip().lower(), value.strip()
+            if not eq and kind in KINDS and "visual_prompt" not in scene:  # "@image a red car in rain"
+                scene["visual_prompt"] = pair
+                continue
             if not eq:
                 raise ScriptError(f"Could not read “{pair}” in “{lines[0]}”. Directions are written as name=value, separated by |")
+            if key in CHOICES and value not in CHOICES[key]:
+                raise ScriptError(f"Unknown {key} “{value}”. Use one of: {', '.join(CHOICES[key])}")
             if key in SCENE_KEYS:
                 (spec if key == "backdrop" else scene)[key] = value
             elif key in ("prompt", "query"):
                 scene["visual_prompt"] = value
             elif key == "pause":
-                scene["pause_after"] = max(0.0, min(3.0, float(value)))
+                if not re.fullmatch(r"\d+(\.\d+)?", value):
+                    raise ScriptError(f"“pause={value}” should be a number of seconds")
+                scene["pause_after"] = min(5.0, float(value))
             elif key == "items":
                 spec["items"] = [
                     {"value": a.strip(), "label": b.strip()} if sep else {"value": "", "label": a.strip()}

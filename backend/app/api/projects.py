@@ -92,12 +92,13 @@ def check_script(body: dict, ws: WS):
 @router.post("/projects", status_code=201)
 def create(body: NewProject, ws: WS, db: DB):
     script = body.script if body.settings.source == "script" else None
+    opening = ""
     if script is not None:
-        shooting_script.parse(script)
+        opening = " ".join(shooting_script.parse(script)["scenes"][0]["narration"].split()[:8]).rstrip(".,;:")
     elif len(body.prompt.strip()) < 3:
         raise HTTPException(422, "Describe the video you want")
     _limit(db, ws)
-    title = body.title.strip() or re.sub(r"\s+", " ", body.prompt or "Untitled video")[:80]
+    title = body.title.strip() or re.sub(r"\s+", " ", body.prompt or opening or "Untitled video")[:80]
     p = projects.create(db, ws, title=title, prompt=body.prompt.strip(), source_script=script, settings=body.settings, budget_usd=body.budget_usd)
     projects.start(db, ws, p)
     return {"id": p.id}

@@ -7,7 +7,7 @@ import { CardGrid, CardSkeleton, Poster, StatusBadge } from "@/components/projec
 import { Page } from "@/components/shell";
 import { Badge, Button, buttonClass, Dialog, Empty, Failed, Input, Panel, Select, TabPanel, Tabs } from "@/components/ui";
 import { fileUrl } from "@/lib/api";
-import { ago, bytes, clock, sentence, usd } from "@/lib/format";
+import { ago, bytes, clock, provider, sentence, usd } from "@/lib/format";
 import type { Asset, Card, Export } from "@/lib/types";
 
 const STATUS = [["", "All"], ["running", "In production"], ["review", "Waiting for you"], ["complete", "Finished"], ["paused", "Paused"], ["failed", "Failed"], ["cancelled", "Stopped"]].map(([value, label]) => ({ value, label }));
@@ -92,7 +92,7 @@ function Assets() {
             {open.kind === "image" ? <img src={fileUrl(open.id)} alt={open.prompt ?? ""} className="mx-auto max-h-[50vh] rounded-lg" /> : open.kind === "video" ? <video src={fileUrl(open.id)} controls className="mx-auto max-h-[50vh] rounded-lg" /> : <audio src={fileUrl(open.id)} controls className="w-full" />}
             {open.prompt && <p className="text-muted">{open.prompt}</p>}
             <dl className="grid grid-cols-2 gap-4 text-[13px] sm:grid-cols-4">
-              {([["Made with", `${sentence(open.provider)}${open.model ? `, ${open.model}` : ""}`], ["Size", `${open.width ? `${open.width}×${open.height}, ` : ""}${bytes(open.size_bytes)}`], ["Cost", open.cost_usd ? usd(open.cost_usd) : "Free"], ["Licence", open.license?.license ?? open.license?.source ?? "See the provider's terms"]] as const).map(([k, v]) => <div key={k}><dt className="text-faint">{k}</dt><dd className="break-words">{v}</dd></div>)}
+              {([["Made with", `${provider(open.provider)}${open.model ? `, ${open.model}` : ""}`], ["Size", `${open.width ? `${open.width}×${open.height}, ` : ""}${bytes(open.size_bytes)}`], ["Cost", open.cost_usd ? usd(open.cost_usd) : "Free"], ["Licence", open.license?.license ?? open.license?.source ?? "See the provider's terms"]] as const).map(([k, v]) => <div key={k}><dt className="text-faint">{k}</dt><dd className="break-words">{v}</dd></div>)}
             </dl>
             <div className="flex gap-2">
               <a className={buttonClass("primary")} href={fileUrl(open.id, true)} download><Download />Download</a>

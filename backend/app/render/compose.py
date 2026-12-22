@@ -45,7 +45,7 @@ class ShotSource:
 def shot_key(src: ShotSource, theme: Theme, w: int, h: int, seconds: float, words: list[dict], grade: str) -> str:
     """Identical inputs give the same key, so an edit only re-renders the shots it touched."""
     stat = src.path.stat() if src.path else None
-    raw = json.dumps([5, src.kind, str(src.path), stat and (stat.st_size, stat.st_mtime_ns), src.spec, src.move, round(src.clip_in, 3), src.overlay,
+    raw = json.dumps([7, src.kind, str(src.path), stat and (stat.st_size, stat.st_mtime_ns), src.spec, src.move, round(src.clip_in, 3), src.overlay,
                       src.seed, theme.name, w, h, round(seconds, 3), words if src.kind == "motion" else None, grade], sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
 

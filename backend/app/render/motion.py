@@ -34,6 +34,15 @@ def in_out(x):
     return x * x * (3 - 2 * x)
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def spoken(n: int) -> str:
+    """0 to 99 the way a script spells it, joined: 67 gives "sixtyseven"."""
+    return ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "")
+
+
 def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
@@ -67,8 +76,11 @@ class Ctx:
         """When the narration says `text` (its first word of substance), else `fallback`."""
         want = [_norm(x) for x in text.split() if len(_norm(x)) > 2 or any(ch.isdigit() for ch in x)]
         for w in want[:2]:
+            # A figure on screen is often a word in the script: "5 titles" is read "five titles".
+            whole = re.match(r"\d+", text.strip("$€£ "))
+            forms = (w, spoken(int(whole[0]))) if whole and len(whole[0]) < 3 and w.startswith(whole[0]) else (w,)
             for x in self.words:
-                if x["s"] >= after - 0.01 and _norm(x["w"]).startswith(w):
+                if x["s"] >= after - 0.01 and _norm(x["w"]).startswith(forms):
                     return max(0.0, x["s"] - 0.12)
         return fallback
 
@@ -293,7 +305,7 @@ def stat(k: Ctx, s: dict):
     if s.get("kicker"):
         _kicker(k, s["kicker"], b.left(), b.top() + b.height() * 0.12, 0.05)
     unit = _head(k, s.get("unit", ""))
-    size = (430 if k.tall else 380) * k.u
+    size = (430 if k.tall else 330) * k.u
     f = font(th.heading, size)
     uf = font(th.heading, size * 0.26)
     full = f.measureText(raw) + (uf.measureText(" " + unit) if unit else 0)
@@ -317,7 +329,7 @@ def stat(k: Ctx, s: dict):
     bar = y + size * 0.16
     lead = min(at + 0.2, 0.3)  # the caption leads, so the frame is never empty while the figure waits for its word
     k.c.drawRect(skia.Rect.MakeXYWH(b.left(), bar, b.width() * out_expo((k.t - lead) / 1.1), 8 * k.u), _paint(th.accent))
-    _block(k, s.get("label", ""), 62 * k.u, b.left(), bar + 44 * k.u, b.width(), 260 * k.u, lead + 0.15, th.fg, th.body)
+    _block(k, s.get("label", ""), (62 if k.tall else 50) * k.u, b.left(), bar + 44 * k.u, b.width(), 260 * k.u, lead + 0.15, th.fg, th.body)
 
 
 def timeline(k: Ctx, s: dict):

@@ -29,7 +29,7 @@ export default function Dashboard() {
       <form className="rounded-xl bg-panel p-2 ring-1 ring-inset ring-line focus-within:ring-line-strong" onSubmit={(e) => { e.preventDefault(); router.push(idea.trim() ? `/new?idea=${encodeURIComponent(idea.trim())}` : "/new"); }}>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <label htmlFor="idea" className="sr-only">Video idea</label>
-          <input id="idea" value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A 60-second cinematic video about the history of Formula 1" className="h-12 min-w-0 flex-1 bg-transparent px-3 text-base placeholder:text-faint focus:outline-none" />
+          <input id="idea" value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A 60-second cinematic video about the history of Formula 1" className="h-12 min-w-0 sm:flex-1 bg-transparent px-3 text-base placeholder:text-faint focus:outline-none" />
           <Button type="submit" variant="primary" size="lg">Set it up<ArrowRight /></Button>
         </div>
       </form>

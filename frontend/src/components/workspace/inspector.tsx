@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Badge, Button, Confirm, Dialog, Field, Input, Notice, Select, Slider, Textarea } from "@/components/ui";
 import { fileUrl } from "@/lib/api";
-import { clock, cn, sentence, usd } from "@/lib/format";
+import { clock, cn, provider, sentence, usd } from "@/lib/format";
 import { CAMERAS, KIND_LABEL, TEMPLATES, TRANSITIONS } from "@/lib/options";
 import type { Motion, Scene, VisualKind } from "@/lib/types";
 import { useWork } from "./context";
@@ -126,7 +126,7 @@ function Editor({ s, onAdd }: { s: Scene; onAdd: () => void }) {
                 {footage ? <video controls muted preload="metadata" src={fileUrl(asset.id)} className="mx-auto max-h-64" /> : <img src={fileUrl(asset.id)} alt={s.visual_prompt || "Scene picture"} className="mx-auto max-h-64" />}
               </div>
               <figcaption className="mt-1.5 text-xs text-faint">
-                {sentence(asset.provider)}{asset.cost_usd > 0 && `, ${usd(asset.cost_usd)}`}{s.review?.score && `, reviewed ${s.review.score}/10`}{asset.license?.author && `, by ${asset.license.author} (${asset.license.license})`}
+                {provider(asset.provider)}{asset.cost_usd > 0 && `, ${usd(asset.cost_usd)}`}{s.review?.score && `, reviewed ${s.review.score}/10`}{asset.license?.author && `, by ${asset.license.author} (${asset.license.license})`}
               </figcaption>
             </figure>
           )}

@@ -15,6 +15,9 @@ export const bytes = (n: number) => (n > 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 export const sentence = (s: string) => (s ? s[0].toUpperCase() + s.slice(1).replaceAll("_", " ") : "");
 
+const PROVIDERS: Record<string, string> = { builtin: "Built-in", fal: "fal.ai", elevenlabs: "ElevenLabs", kling: "Kling AI", wikimedia: "Wikimedia Commons", upload: "Your upload" };
+export const provider = (id: string) => PROVIDERS[id] ?? sentence(id);
+
 export function ago(iso: string): string {
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
   if (s < 45) return "just now";

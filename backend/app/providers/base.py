@@ -211,7 +211,7 @@ class HttpProvider:
         size = 0
         try:
             with self.http.stream("GET", url, headers=headers or {}) as r:
-                self.check(r)
+                HttpProvider.check(self, r)  # a file host, so not the API envelope a subclass may expect
                 with dst.open("wb") as f:
                     for chunk in r.iter_bytes(1 << 20):
                         size += len(chunk)

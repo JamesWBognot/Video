@@ -63,7 +63,7 @@ function Integrations() {
             <div className="min-w-0 flex-1 basis-80">
               <p className="flex flex-wrap items-center gap-2 font-semibold">{i.name}<Badge tone={STATE[i.state][1]}>{STATE[i.state][0]}</Badge></p>
               <p className="mt-0.5 text-muted">{i.summary}</p>
-              <p className="mt-2 text-[13px] text-faint">{i.capabilities.map((c) => CAP[c] ?? c).join(", ")}. {i.pricing}. {i.commercial}</p>
+              <p className="mt-2 text-[13px] text-faint">{i.capabilities.map((c) => CAP[c] ?? c).join(", ")}. {i.pricing.replace(/\.$/, "")}. {i.commercial}</p>
               {i.state === "working" && i.last_ok_at && <p className="mt-1 text-xs text-faint">Last worked {ago(i.last_ok_at)}</p>}
               {i.last_error && <p className="mt-1 text-[13px] text-bad">{i.last_error}</p>}
               {i.evidence === "contract" && i.state !== "working" && <p className="mt-1 text-xs text-faint">Built and tested against the provider&apos;s published API, but not yet with a live account.</p>}

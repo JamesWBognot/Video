@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Page, useMe } from "@/components/shell";
 import { Bar, Failed, Panel, Segmented } from "@/components/ui";
-import { cn, sentence, usd } from "@/lib/format";
+import { cn, provider, usd } from "@/lib/format";
 
 type Usage = {
   days: { date: string; usd: number; credits: number }[];
@@ -37,7 +37,7 @@ export default function UsagePage() {
           </Panel>
           <div className="grid gap-8 lg:grid-cols-2">
             <Table title="By provider" empty="No provider calls in this period." head={["Provider", "Calls", ...(billing_enabled ? ["Credits"] : []), "Cost"]}
-              rows={u.providers.map((p) => [<span key="n">{sentence(p.provider)} <span className="text-faint">{p.operation}</span></span>, p.calls, ...(billing_enabled ? [p.credits] : []), money(p.usd)])} />
+              rows={u.providers.map((p) => [<span key="n">{provider(p.provider)} <span className="text-faint">{p.operation}</span></span>, p.calls, ...(billing_enabled ? [p.credits] : []), money(p.usd)])} />
             <Table title="By video" empty="No videos in this period." head={["Video", ...(billing_enabled ? ["Credits"] : []), "Cost"]}
               rows={u.projects.map((p) => [<Link key="n" href={`/projects/${p.id}`} className="hover:underline">{p.title}</Link>, ...(billing_enabled ? [p.credits] : []), money(p.usd)])} />
           </div>
