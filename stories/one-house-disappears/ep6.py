@@ -59,7 +59,7 @@ def rule(T,cue):
     def up(t): x=ease((t-s)/(T-s)) if t>s else 0; g.pose(t,z=-1.5,arms={1:(0,2.4+.3*math.sin(t*8))}); A.set((54+4*math.sin(t*2),300,lerp(270,75,x)),.25+.15*math.sin(t*4),.8,(0,0,.1)); c.set((lerp(3,6,ease(t/T)),lerp(-6,6,ease(t/T)),24),(3,300,48))
     return up
 def only(T,cue):
-    toyroom(False,wall="8ED8C4"); c=Cam(38); A=[Char(**KIDS[0],at=(-1.7,3.0)),Char(**KID,at=(0,2)),Char(**MIA,at=(1.6,2.6)),Char(**MAN,at=(-1.3,5)),Char(**GAL,at=(1.2,5.2))]; area((-4,-6,9),900,4,to=(0,3,2))
+    toyroom(False,wall="8ED8C4"); stranger(.15,10.5); c=Cam(38); A=[Char(**KIDS[0],at=(-1.7,3.0)),Char(**KID,at=(0,2)),Char(**MIA,at=(1.6,2.6)),Char(**MAN,at=(-1.3,5)),Char(**GAL,at=(1.2,5.2))]; area((-4,-6,9),900,4,to=(0,3,2))
     def up(t):
         for i,a in enumerate(A): a.b=-1; a.m="open" if i%2 else "flat"; a.look=(0,.95); a.pose(t+i,head=(-.32,0,0),still=True)
         c.set((0,-8.0+.8*ease(t/T),4.8),(0,3,2.0))

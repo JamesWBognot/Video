@@ -56,7 +56,7 @@ def nothing(T,cue):
     def up2(t): up(t); x=ramp(t,s,.15); (shut(k,.08) if x<1 else None); k.eyes[0].scale=(1,1,lerp(.08,1,x)); c.set((0,-5.6,3.2),(0,2,3.05))
     return up2
 def midair(T,cue):
-    S=fallset(); c=Cam(46); D=[PJ,MIA,MOM,MAN,GAL,KIDS[1]]; P=[(0,1,2.2),(-1.8,2.5,3.4),(1.8,3.5,1.8),(-1.4,7,4.4),(1.6,8,5.2),(.2,5,6.2)]; A=[Char(**d) for d in D]
+    S=fallset(); stranger(-.95,11.5); c=Cam(46); D=[PJ,MIA,MOM,MAN,GAL,KIDS[1]]; P=[(0,1,2.2),(-1.8,2.5,3.4),(1.8,3.5,1.8),(-1.4,7,4.4),(1.6,8,5.2),(.2,5,6.2)]; A=[Char(**d) for d in D]
     def up(t):
         for i,(a,p) in enumerate(zip(A,P)): a.b=-.7; a.m="open" if i%2 else "flat"; a.pose(t+i,x=p[0],y=p[1],z=(p[2]+.18*math.sin(t*2+i))/D[i].get("scale",1),face=.3*math.sin(t+i),arms={-1:(0,1.6+.3*math.sin(t*3+i)),1:(0,1.6-.3*math.sin(t*3+i))},legs={-1:.3,1:-.3})
         for j,h in enumerate(S.h): h.e.location[2]=.9+.3*math.sin(t*1.8+j); h.e.rotation_euler=(.06*math.sin(t+j),.06*math.cos(t+j),-pi/2 if j>5 else pi/2)
@@ -102,7 +102,7 @@ def tapback(T,cue):
     return up
 def nightstreet(**k): S=Street(True,**k); return S
 def count(T,cue):
-    S=nightstreet(); c=Cam(44); k=Char(**PJ,at=(.2,-5),face=pi)
+    S=nightstreet(); stranger(-2.9,16); c=Cam(44); k=Char(**PJ,at=(.2,-5),face=pi)
     def up(t): k.pose(t,walk=.9,y=lerp(-6,-1,t/T),arms={1:(1.5+.1*math.sin(t*9),.3+.5*math.sin(t*2.4))}); y=t/T; c.set((0,lerp(-13.5,-8.5,y),3.4),(0,lerp(8,13,y),3.4))
     return up
 def twelve(T,cue):

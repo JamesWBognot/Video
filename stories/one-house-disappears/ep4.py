@@ -30,7 +30,7 @@ def packing(T,cue):
     def up(t): x=ramp(t,s,.7); m.b=-.6 if t<s else -.2; m.m="open"; m.pose(t,talk=True,arms={-1:(1.5,-.3),1:(1.5*(1-x),lerp(-.3,2.3,x))}); w.location=(-.3,1.0,.5); c.set((0,lerp(-4.2,-13,x),lerp(1.9,7,x)),(0,lerp(2,10,x),lerp(1.5,4.6,x)))
     return up
 def there(T,cue):
-    inbox(); c=Cam(40); A=[Char(**MAN,at=(-5.6,8.5),face=.4),Char(**GAL,at=(-2.6,8.0),face=.2),Char(**LADY,at=(2.6,8.4),face=-.2),Char(**GUY,at=(5.4,8.0),face=-.4),Char(**MIA,at=(0,5.2))]; area((-4,-8,12),2300,6,(1,.92,.8),to=(0,8,2)); s=cue("giant")-.3
+    inbox(); stranger(4.4,13.5,-.1); c=Cam(40); A=[Char(**MAN,at=(-5.6,8.5),face=.4),Char(**GAL,at=(-2.6,8.0),face=.2),Char(**LADY,at=(2.6,8.4),face=-.2),Char(**GUY,at=(5.4,8.0),face=-.4),Char(**MIA,at=(0,5.2))]; area((-4,-8,12),2300,6,(1,.92,.8),to=(0,8,2)); s=cue("giant")-.3
     def up(t):
         for i,a in enumerate(A): a.m="grin"; a.b=-.3; a.pose(t+i*.3,arms={(-1)**i:(0,2.4+.35*math.sin(t*10+i))})
         x=ramp(t,s,.9); p=t/s; c.set((lerp(-4.5,3.5,ease(p)) if t<s else lerp(3.5,0,x),lerp(-3.5,-22,x),lerp(3.4,23,x)),(lerp(-3.5,2.5,ease(p)) if t<s else lerp(2.5,0,x),9,lerp(2.6,3.0,x)))

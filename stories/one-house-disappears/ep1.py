@@ -1,4 +1,5 @@
 from town import *
+CAPY={"clock":.575}
 LINES=[
 ("hook","In this town, every night, one house disappears.",.12),
 ("nobody","And nobody notices.",.18),
@@ -33,7 +34,7 @@ def hook(T,cue):
         y=ease(t/T); c.set((-1.8,lerp(-9,-2,y),lerp(3.2,4.2,y)),(4.6,16,lerp(3.6,3.2,y)))
     return up
 def nobody(T,cue):
-    S=Street(False,gone=GONE2); c=Cam(38); a=Char(**MAN,at=(1.6,5)); b=Char(**GAL,at=(-.8,1.0)); m=cyl(.03,3,(0,0,-1.3),"8A5A3A",None)
+    S=Street(False,gone=GONE2); c=Cam(38); a=Char(**MAN,at=(1.6,5)); b=Char(**GAL,at=(-.8,1.0))
     def up(t):
         a.m="smile"; a.pose(t,y=8-t*2.6,x=2.6,walk=1.3); b.m="smile"; b.b=-.3; b.pose(t,x=-1.0,y=6.5-t*2.4,walk=1.4,arms={1:(0,2.4+.3*math.sin(t*12))})
         c.set((.2,-8.5,3.1),(1.4,8,2.5))
@@ -68,7 +69,7 @@ def sixyears(T,cue):
     S=Street(False,gone=GONE1); c=Cam(38); k=Char(**KID,at=(3.3,9.6),face=-pi/2); area((-6,8,6),500,4,to=(3.3,9.6,1.5))
     def up(t):
         k.b=-1; k.m="frown"; k.look=(.6*math.sin(t*4),.1); x=ramp(t,.1); k.pose(t,arms={1:(.2,1.3*x),-1:(.2,1.3*x)},head=(0,0,.15*math.sin(t*4)))
-        y=ease(t/T); c.set((-4.6+.6*y,10.2,2.9),(6,10.2,1.75))
+        y=ease(t/T); c.set((-3.7+.5*y,10.2,2.9),(6,10.2,1.75))
     return up
 def classroom(plant):
     room("FBE7C2","B98352"); box((6.4,.12,3.5),(0,5.75,4.6),"8A5A3A",None,.05); box((6,.14,3.1),(0,5.7,4.6),"2F6B4F",None,.02); text("GOOD MORNING",.72,(0,5.6,5.1),"FFFFFF",font="Anton-Regular.ttf"); text("MISS PINE",.5,(0,5.6,4.2),"FFF3A8",font="Poppins-SemiBold.ttf")

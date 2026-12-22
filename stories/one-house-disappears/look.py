@@ -1,6 +1,6 @@
 import sys,time; sys.path.insert(0,'/home/user/series')
 from town import *
-def config(w,h,n=4,ex=.75):
+def config(w,h,n=3,ex=.75):
     s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=n; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_quality='FAST'; c.denoising_prefilter='NONE'; c.use_adaptive_sampling=False
     c.max_bounces=4; c.diffuse_bounces=2; c.glossy_bounces=2; c.caustics_reflective=c.caustics_refractive=False; c.use_fast_gi=True; c.ao_bounces_render=1; c.seed=7; c.use_light_tree=True; c.sample_clamp_indirect=3
     if s.world: s.world.light_settings.distance=8

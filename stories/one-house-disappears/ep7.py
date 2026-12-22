@@ -68,7 +68,7 @@ def tiny(T,cue):
     def up(t): x=ease((t-s)/1.0); g.b=-1; g.m="open"; g.look=(.5*math.sin(t*2.2),-.7); g.pose(t,z=lerp(-3.6,-1.05,x),head=(.16,.1*math.sin(t*2),0)); c.set((0,lerp(-14,-17,ease(t/T)),lerp(7,12,ease(t/T))),(0,30,10))
     return up
 def girl(T,cue):
-    closet(); sun(.9,(.9,-.3,0),.2,(1,.88,.8)); c=Cam(42); k=Char(**TINYLILY,at=(0,8)); area((-4,0,9),900,4,(1,.9,.8),to=(0,8,1.5)); b=box((2.6,.1,1.5),(0,7.6,-9),"FFFDF2",None,.04); s=cue("tiny")
+    closet(); stranger(-2.9,19); sun(.9,(.9,-.3,0),.2,(1,.88,.8)); c=Cam(42); k=Char(**TINYLILY,at=(0,8)); area((-4,0,9),900,4,(1,.9,.8),to=(0,8,1.5)); b=box((2.6,.1,1.5),(0,7.6,-9),"FFFDF2",None,.04); s=cue("tiny")
     def up(t): x=ease(t/(T*.75)); k.b=-1; k.m="open"; k.pose(t,arms={-1:(0,2.85),1:(0,2.85)},z=.25*abs(math.sin(t*8))); b.location=(0,7.75,2.95+.12*abs(math.sin(t*8))); b.rotation_euler=(0,.08*math.sin(t*9),0); b.data.materials[0]=mat("C9C3B0"); c.set((0,lerp(-20,1.2,x),lerp(20,4.0,x)),(0,lerp(12,8,x),lerp(0,2.0,x)))
     return up
 def close(T,cue):

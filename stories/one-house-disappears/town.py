@@ -130,3 +130,7 @@ def inbox(n=6,open_=True):
     for i,(hx,hy,j) in enumerate(((-9.5,17,7),(0,20,8),(9.5,17,1),(-10.5,6,9),(10.5,6,10),(0,28,0))[:n]): c,q=PAL[j]; H.append(house(hx,hy,c,q,r.uniform(-.35,.35)+(.5 if hx<0 else -.5 if hx>0 else 0),w=5.2))
     for i in range(70): x,y=r.uniform(-15,15),r.uniform(-4,24); ball((r.uniform(.5,1.0),r.uniform(.5,.9),r.uniform(.4,.7)),(x,y,.2),"FFFFFF",None,10)
     area((4,2,30),5200,10,(1,.9,.72),to=(0,12,2)); return H
+STRANGER=dict(kid=True,hair="short",hc="E6E6EE",shirt="8A8F9C",pants="4A4F5C",shoes="2F3442",skin="DCD3D6",scale=.62)
+def stranger(x,y,face=0,z=0):
+    """The boy nobody mentions. Hidden in parts 4 to 9, revealed in part 10."""
+    a=Char(**STRANGER,at=(x,y),face=face); a.m="smile"; a.pose(0,z=z/.62,still=True); return a

@@ -37,14 +37,14 @@ def sound(ep):
 def edit(ep,only=()):
     from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter
     O=out(ep); P=json.load(open(O+"/plan.json")); W,H=1080,1920; F="/home/user/video/backend/assets/fonts/"; C=[]; num=ep[2:]
-    src=open(f"/home/user/series/{ep}.py").read(); m=re.search(r"^NOCAP=(\{.*?\})",src,re.M); NC=eval(m[1]) if m else set()
+    src=open(f"/home/user/series/{ep}.py").read(); m=re.search(r"^NOCAP=(\{.*?\})",src,re.M); NC=eval(m[1]) if m else set(); m=re.search(r"^CAPY=(\{.*?\})",src,re.M); CY=json.load(open(O+"/capy.json")) if os.path.exists(O+"/capy.json") else {}; CY.update(eval(m[1]) if m else {}); YS=[]
     for s in P["shots"]:
         if s["name"] in NC: continue
         cur=[]
         for w in s["words"]:
             cur.append(w)
-            if len(cur)==3 or sum(len(x[0]) for x in cur)>=12 or w[0][-1] in ".,!?…": C.append(cur); cur=[]
-        if cur: C.append(cur)
+            if len(cur)==3 or sum(len(x[0]) for x in cur)>=12 or w[0][-1] in ".,!?…": C.append(cur); YS.append(CY.get(s["name"],.70)); cur=[]
+        if cur: C.append(cur); YS.append(CY.get(s["name"],.70))
     END=[min(c[-1][2]+.25,C[i+1][0][1] if i+1<len(C) else 1e9) for i,c in enumerate(C)]; cl=lambda w:w.strip('.,…').upper(); cache={}
     def cap(ci,wi,size):
         k=(ci,wi,size)
@@ -63,7 +63,7 @@ def edit(ep,only=()):
         for ci,c in enumerate(C):
             if c[0][1]-.02<=t<END[ci]:
                 wi=max(j for j,w in enumerate(c) if w[1]-.03<=t or j==0); a=t-c[0][1]+.02; k=1+.16*max(0,1-a/.13) if a>.03 else .82; f=ImageFont.truetype(F+"Poppins-ExtraBold.ttf",104); tw=sum(f.getlength(cl(w[0])) for w in c)+f.getlength(" ")*(len(c)-1)
-                g=cap(ci,wi,int(104*min(1,900/tw)*k)); im.paste(g,((W-g.width)//2,int(H*.70)-g.height//2),g); break
+                g=cap(ci,wi,int(104*min(1,900/tw)*k)); im.paste(g,((W-g.width)//2,int(H*YS[ci])-g.height//2),g); break
         return im
     lerp_=lambda a,b,x:a+(b-a)*x
     if only: [frame(int(i)).save(f"/tmp/{ep}_{i}.jpg") for i in only]; return

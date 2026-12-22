@@ -117,7 +117,7 @@ def picked(T,cue):
 def newroom(T,cue):
     S=toyroom(False,wall="8ED8C4"); c=Cam(44); s=cue("Mia's")-.25; g=Char(**LILY,at=(0,68)); k=Char(**KID,at=(2.4,4.6),face=-pi/2+.2); m=Char(**MIA,at=(2.4,7.2),face=-pi/2-.2); a=area((-8,2,9),900,4,to=(3,6,1.5)); d=bpy.data.lights[-1]
     # Mia's house stands next door in the new town
-    S.h[7].e.location[2]=-200; q=house(6.7,10.2,*PAL[1],face=-pi/2,w=5.2); S.h[1].e.location[2]=-200; house(-6.7,10.2,*PAL[7],face=pi/2,w=5.2); b=cue("window"); w=cue("Twelve")
+    S.h[7].e.location[2]=-200; q=house(6.7,10.2,*PAL[1],face=-pi/2,w=5.2); S.h[1].e.location[2]=-200; house(-6.7,10.2,*PAL[7],face=pi/2,w=5.2); b=cue("window"); w=cue("Twelve"); stranger(9.8,6.1,-pi/2)
     def up(t):
         g.m="grin"; g.b=-.4; g.look=(0,-.6); g.pose(t,z=-1.1,head=(.12,.08*math.sin(t*4),0)); k.m=m.m="grin"; k.b=m.b=-.4; k.pose(t,arms={1:(0,2.5+.3*math.sin(t*11))}); m.pose(t,arms={-1:(0,2.5+.3*math.sin(t*11+1))})
         if t<b-.2: y=ease(t/b); c.set((-3+2*y,-30,20),(-6,60,20))

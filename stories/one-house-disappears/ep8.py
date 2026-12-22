@@ -80,7 +80,7 @@ def picked(T,cue):
     def up(t): x=max(0,t-s); z=9*ease(x/1.6); g.m="smile"; g.b=0; g.pose(t,z=-1.02,head=(.12,.1*math.sin(t*2),0),still=True); shut(g); H.set((6.7,2,(8.5+z) if x else lerp(22,8.5,ease(t/s))),.6 if x else .25,.5,(0,.06*math.sin(t*4)*(x>0),-pi/2)); h.e.location[2]=z; h.e.rotation_euler=(0,.06*math.sin(t*4)*(x>0),-pi/2); l.b=-1; l.m="open"; l.pose(t,z=(z+.2)/.62 if x else .2,arms={-1:(0,2.4+.4*math.sin(t*15)),1:(0,2.4-.4*math.sin(t*15))}); c.set((lerp(1.0,1.8,ease(t/T)),-16.5,4.0),(4.8,5,lerp(6.4,11.5,ease(t/T))),shake=.06 if 0<x<.35 else 0,t=t)
     return up
 def tilt(T,cue):
-    S=toyroom(True,lit=range(12),wall="4F8F86"); sun(1.1,(.9,-.3,0),.2,(1,.88,.8)); c=Cam(46); A=[Char(**PJ,at=(1,0)),Char(**MIA,at=(-1.4,2.5)),Char(**MAN,at=(1.2,6)),Char(**GAL,at=(-.8,9))]; area((0,-10,14),2600,6,(1,.9,.8),to=(0,4,2)); s=.5; b=[ball((1,1,1),(0,0,-9),c_,None,16) for c_ in ("E5484D","FFD84D","49C5B6")]
+    S=toyroom(True,lit=range(12),wall="4F8F86"); stranger(3.1,9.6,-.15); sun(1.1,(.9,-.3,0),.2,(1,.88,.8)); c=Cam(46); A=[Char(**PJ,at=(1,0)),Char(**MIA,at=(-1.4,2.5)),Char(**MAN,at=(1.2,6)),Char(**GAL,at=(-.8,9))]; area((0,-10,14),2600,6,(1,.9,.8),to=(0,4,2)); s=.5; b=[ball((1,1,1),(0,0,-9),c_,None,16) for c_ in ("E5484D","FFD84D","49C5B6")]
     def up(t):
         x=ease((t-.25)/(T-.25))*.42
         for i,a in enumerate(A): q=max(0,t-.6-.1*i); a.b=-1; a.m="open"; a.pose(t,x=a_x[i]-1.6*q*q,face=.2,arms={-1:(0,2.3+.5*math.sin(t*14+i)),1:(0,2.3-.5*math.sin(t*14+i))})
