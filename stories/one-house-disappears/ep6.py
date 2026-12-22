@@ -2,6 +2,7 @@ from town import *
 from ep3 import openroom
 from ep5 import lilyroom,bigstreet,MPJ
 NIGHT={"lastnight","two","lamp","climbed","whose","sleeve","mine"}
+CAPY={"hook":.76}
 LINES=[
 ("hook","The giant who saved my town is about to lose hers.",.15),
 ("lastnight","Last night, a hand took a house from her street. A hand bigger than hers.",.2),

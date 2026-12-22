@@ -1,5 +1,6 @@
 from town import *
 NIGHT={"hook","packing","there","shh","find","porchlight","never","again","fiveatonce","ran","click","dark","tape","toytown","lily","moving","notback"}
+CAPY={"lily":.82}
 LINES=[
 ("hook","My best friend disappeared. And tonight, she called me.",.2),
 ("packing","She said, Max, it isn't taking us. It's packing us.",.2),

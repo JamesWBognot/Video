@@ -2,6 +2,7 @@ from town import *
 from ep3 import openroom,darkstreet,moon
 NIGHT={"hook","left","roof","turn","died","tried","books","lay","tries","here","stopped","face","there","picked","window","count","eleven"}
 NOCAP={"here"}
+CAPY={"there":.87}
 LINES=[
 ("hook","The box was closing. And our house had no lights.",.15),
 ("left","In one minute, my mom and I would be left behind. Forever.",.2),
