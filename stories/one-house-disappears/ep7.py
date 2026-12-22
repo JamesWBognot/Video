@@ -3,17 +3,17 @@ from ep3 import openroom
 from ep5 import bigstreet,MPJ
 from ep6 import sill,BLUE
 LINES=[
-("hook","There's a giant outside my window. And the giant is me.",.2),
-("raised","I raised my hand. He raised his.",.15),
-("fist","I spun around. He spun around.",.2),
+("hook","There's a giant outside my window, and the giant is me.",.2),
+("raised","I raised my hand, he raised his.",.15),
+("fist","I spun around, he spun around.",.2),
 ("ran","So I ran home and asked my mom, what's in my closet?",.12),
-("toys","She said, just your old toys. You've been packing them away. One every night.",.3),
-("onenight","One. Every. Night.",.25),
+("toys","She said, just your old toys. You've been packing them away, one every night.",.3),
+("onenight","One, every night.",.25),
 ("opened","So I opened the closet.",.25),
 ("tiny","And there was a tiny street, with nine tiny houses.",.2),
 ("girl","And in the middle, a tiny girl with pigtails was holding something up.",.15),
 ("close","I got really, really close.",.2),
-("sign","It was a sign. It said, please stop.",.3),
+("sign","It was a sign, and it said, please stop.",.3),
 ("sky","I whispered, Lily? And outside, the whole sky whispered, Lily?",.25),
 ("mytown","Because my town is in Lily's bedroom.",.15),
 ("hertown","And Lily's town is in my closet.",.3),

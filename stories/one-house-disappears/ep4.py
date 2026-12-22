@@ -2,12 +2,12 @@ from town import *
 NIGHT={"hook","packing","there","shh","find","porchlight","never","again","fiveatonce","ran","click","dark","tape","toytown","lily","moving","notback"}
 CAPY={"lily":.82}
 LINES=[
-("hook","My best friend disappeared. And tonight, she called me.",.2),
-("packing","She said, Max, it isn't taking us. It's packing us.",.2),
-("there","The Parkers. My teacher. They were all there. In one giant cardboard box.",.25),
-("toytown","Because we don't live in a town. We live in a toy town.",.25),
+("hook","My best friend disappeared, and tonight, she called me.",.2),
+("packing","She said, Max, it isn't taking us, it's packing us.",.2),
+("there","The Parkers, my teacher, they were all there, in one giant cardboard box.",.25),
+("toytown","Because we don't live in a town, we live in a toy town.",.25),
 ("lily","And the hand belongs to a girl named Lily. She's eight.",.2),
-("moving","Lily is moving away tomorrow. And she wants to take us with her.",.15),
+("moving","Lily is moving away tomorrow, and she wants to take us with her.",.15),
 ("shh","But she packs at night, because she's supposed to be asleep.",.15),
 ("find","So she can only find the houses with a light on.",.2),
 ("porchlight","That's why my mom turned on the porch light.",.2),
@@ -15,8 +15,8 @@ LINES=[
 ("again","And every time, Lily came back, and set the whole town up again.",.2),
 ("notback","But this time, she isn't coming back.",.3),
 ("fiveatonce","That night, she took five houses at once.",.15),
-("ran","Only mine was left. So I ran to the light switch.",.15),
-("click","Click. Nothing.",.25),
+("ran","Only mine was left, so I ran to the light switch.",.15),
+("click","Click, nothing.",.25),
 ("dark","The power was out.",.3),
 ("tape","And above us, I heard tape. Lily was closing the box.",1.0),
 ]

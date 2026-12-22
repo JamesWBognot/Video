@@ -4,24 +4,24 @@ NIGHT={"hook","left","roof","turn","died","tried","books","lay","tries","here","
 NOCAP={"here"}
 CAPY={"there":.87}
 LINES=[
-("hook","The box was closing. And our house had no lights.",.15),
-("left","In one minute, my mom and I would be left behind. Forever.",.2),
-("roof","I had one flashlight. So I climbed onto the roof, and waved it.",.2),
+("hook","The box was closing, and our house had no lights.",.15),
+("left","In one minute, my mom and I would be left behind, forever.",.2),
+("roof","I had one flashlight, so I climbed onto the roof, and waved it.",.2),
 ("turn","Lily didn't even turn around.",.2),
 ("died","And then the battery died.",.3),
 ("tried","My mom said, it's okay, Max. We tried.",.25),
-("books","But then I saw my notebooks. Forty six of them. All those white pages.",.2),
+("books","But then I saw my notebooks, forty six of them, all those white pages.",.2),
 ("lay","So we tore them out, and laid them down the middle of the street.",.15),
-("tries","Forty six tries. One giant word.",.25),
+("tries","Forty six tries, one giant word.",.25),
 ("here","It said, here!",.6),
 ("stopped","The tape stopped.",.3),
 ("face","And a giant face came down from the sky.",.15),
 ("there","And whispered, there you are.",.3),
 ("picked","She picked us up so gently, my mom didn't even spill her coffee.",.2),
-("newroom","New room. New window. Twelve houses. And Mia's right next door.",.2),
+("newroom","New room, new window, twelve houses, and Mia's right next door.",.2),
 ("threw","So I threw away my list.",.2),
 ("window","But that night, I looked past the town, past Lily, and out of her window.",.15),
-("count","And I counted the houses on her street. Twelve.",.35),
+("count","And I counted the houses on her street, twelve.",.35),
 ("eleven","This morning, there were eleven.",1.1),
 ]
 # ENDLINES

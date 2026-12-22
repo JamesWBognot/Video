@@ -5,7 +5,7 @@ NIGHT={"lastnight","two","lamp","climbed","whose","sleeve","mine"}
 CAPY={"hook":.76}
 LINES=[
 ("hook","The giant who saved my town is about to lose hers.",.15),
-("lastnight","Last night, a hand took a house from her street. A hand bigger than hers.",.2),
+("lastnight","Last night, a hand took a house from her street, a hand bigger than hers.",.2),
 ("asked","So this morning, I tried to warn Lily.",.12),
 ("small","Which is hard, when you're three inches tall.",.2),
 ("sign","So we made a sign. Your street is disappearing.",.2),
@@ -13,12 +13,12 @@ LINES=[
 ("mymom","That's exactly what my mom used to say.",.2),
 ("rule","And that's when I got it. You never see the hand above your own town.",.15),
 ("only","Only the tiny people below you can.",.25),
-("two","That night, it took two more. Nine houses left.",.2),
+("two","That night, it took two more, with nine houses left.",.2),
 ("lamp","And Lily sleeps with a night light on.",.25),
 ("climbed","So I climbed up to her window, to see whose hand it was.",.2),
 ("whose","Three oh three. It came down, right in front of me.",.2),
 ("sleeve","It had a blue sleeve. Pajamas.",.35),
-("mine","And I looked down. At my own.",1.1),
+("mine","And I looked down, at my own.",1.1),
 ]
 # ENDLINES
 BLUE=dict(sleeve="6FA8F5",trim=("6FA8F5","6FA8F5"))
