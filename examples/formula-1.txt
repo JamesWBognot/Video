@@ -1,0 +1,28 @@
+# Title: The History of Formula 1 in 60 Seconds
+
+@title headline=75 years. One obsession. | kicker=Formula 1 | emphasis=obsession | backdrop=speed | transition=zoom | sfx=whoosh
+More than seventy-five years of racing. And one obsession: go faster.
+
+@stat value=1950 | label=Silverstone hosts the first World Championship race | backdrop=particles | transition=blur | sfx=impact
+It starts on May 13th, 1950, on an old wartime airfield called Silverstone.
+
+@statement headline=Farina wins the race. Then the title. | kicker=The first champion | emphasis=title | transition=slide_left
+Giuseppe Farina wins the race for Alfa Romeo. By autumn, he is the first world champion.
+
+@stat value=5 | unit=titles | label=Juan Manuel Fangio, 1951 to 1957 | backdrop=rays | transition=cut | sfx=impact
+Then Juan Manuel Fangio takes five titles in seven seasons, and sets the bar for decades.
+
+@statement headline=1978: the air itself becomes a weapon | kicker=Ground effect | emphasis=weapon | backdrop=waves | transition=zoom | sfx=whoosh
+In 1978, the Lotus 79 turns the air beneath it into grip. Mario Andretti drives it to the championship.
+
+@compare headline=Most world titles | items=Schumacher: 7; Hamilton: 7; Fangio: 5 | transition=slide_up
+Michael Schumacher raises the record to seven. Lewis Hamilton matches it.
+
+@stat value=67 | unit=G | label=Romain Grosjean's impact, Bahrain 2020 | backdrop=particles | transition=flash | sfx=impact
+In Bahrain, 2020, Romain Grosjean hits the barrier at sixty-seven G. The halo above his head helps save his life.
+
+@stat value=1.80 | unit=seconds | label=McLaren, Qatar 2023: the fastest pit stop on record | backdrop=speed | transition=zoom | sfx=whoosh
+And in 2023, McLaren changes four tyres in one point eight seconds.
+
+@title headline=Still chasing faster. | kicker=1950 to today | emphasis=faster | backdrop=speed | transition=dip_black | sfx=riser
+The cars change. The names change. The obsession never does.

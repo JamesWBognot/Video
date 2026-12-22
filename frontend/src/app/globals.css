@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Graphite neutrals keep the footage the brightest thing on screen. Tungsten marks what is live: the playhead,
+   the running stage, the current selection. Nothing else uses it. */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-bg: #0f1012;
+  --color-panel: #16181b;
+  --color-raised: #1e2125;
+  --color-hover: #262a2f;
+  --color-line: #282c31;
+  --color-line-strong: #3a4047;
+  --color-fg: #eceef0;
+  --color-muted: #a3aab2;
+  --color-faint: #7d858e;
+  --color-lamp: #ffb35c;
+  --color-lamp-dim: #3a2c1a;
+  --color-good: #66d19e;
+  --color-bad: #ff7a6b;
+  --color-cool: #8ab6f2;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: dark; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.012em; }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-lamp); outline-offset: 2px; }
+  ::selection { background: var(--color-lamp-dim); }
+}
+
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(4px) scale(0.985); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.pop { animation: pop 140ms ease-out; }
+.skeleton {
+  background: linear-gradient(90deg, var(--color-panel) 25%, var(--color-raised) 50%, var(--color-panel) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
