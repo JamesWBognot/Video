@@ -68,8 +68,10 @@ def lunchbox(x,y,lid=1.,k=1.,front=0):
 def cafeteria(): return f'''<rect width="1080" height="2300" fill="#F1E2C4"/><rect width="1080" height="190" fill="#D9C7A0"/><g fill="#FFF9E2"><rect x="90" y="56" width="280" height="54" rx="8"/><rect x="700" y="56" width="280" height="54" rx="8"/></g>
     <rect y="980" width="1080" height="560" fill="#4E9AA0"/><path d="M0 980H1080" stroke="{INK}" stroke-width="7"/><rect x="90" y="300" width="560" height="190" rx="16" fill="#33406A" stroke="{INK}" stroke-width="8"/><text x="370" y="376" text-anchor="middle" font-family="PX" font-size="54" fill="#FFD766">TODAY’S LUNCH</text><text x="370" y="448" text-anchor="middle" font-family="MH" font-size="62" fill="#fff">soup? (maybe)</text>
     <g><rect x="740" y="270" width="280" height="420" fill="#BDE3F2" stroke="{INK}" stroke-width="8"/><path d="M880 270V690M740 480H1020" stroke="#FFF6E6" stroke-width="14"/></g><rect y="1540" width="1080" height="800" fill="#C9B287"/><path d="M0 1540H1080" stroke="{INK}" stroke-width="7"/>'''
-def table(y=1400,x0=-40,x1=1120,panel=0):
-    if panel: return f'<rect x="{x0}" y="{y+40}" width="{x1-x0}" height="900" fill="#B9702E" stroke="{INK}" stroke-width="8"/><rect x="{x0}" y="{y}" width="{x1-x0}" height="70" rx="16" fill="#E9A24C" stroke="{INK}" stroke-width="8"/>'
+def table(y=1400,x0=-40,x1=1120,panel=0,wide_=500):
+    if panel:
+        x0-=wide_; x1+=wide_
+        return f'<rect x="{x0}" y="{y+40}" width="{x1-x0}" height="900" fill="#B9702E" stroke="{INK}" stroke-width="8"/><rect x="{x0}" y="{y}" width="{x1-x0}" height="70" rx="16" fill="#E9A24C" stroke="{INK}" stroke-width="8"/>'
     return f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="70" rx="16" fill="#E9A24C" stroke="{INK}" stroke-width="8"/><path d="M{x0+90} {y+70}V2300M{x1-90} {y+70}V2300" stroke="{INK}" stroke-width="40"/><path d="M{x0+90} {y+74}V2300M{x1-90} {y+74}V2300" stroke="#9AA6B8" stroke-width="26"/>'
 CROWD=[(120,'#4A3020','#7F6BB0'),(330,'#C98B3A','#D9673F'),(560,'#26202E','#4FA06A'),(780,'#8A4A2C','#E0B13E'),(980,'#3A2A40','#C9506A')]
 def crowd(y=1640,bob=lambda i:0,k=1.):

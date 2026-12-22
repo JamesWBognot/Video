@@ -1,5 +1,5 @@
 """Episode 2: the letter. One timeline drives the voices, captions, sounds and pictures."""
-from props2 import *; from show import *; import sys
+from rig import *; from show import *; import sys
 R=Track('hia a1 b1 b2a i1 m2 i2 m3 i3 b2b b3 b4 j1 b5a b5b b6 b7'.split()); A=R.A; E=R.end; at=R.at
 HI=[0.,.6,1.2]; R.put('a1',1.74); R.put('b1',E('a1')+.12); R.put('b2a',E('b1')+.12); R.put('i1',E('b2a')-.35)
 R.put('m2',E('i1')+.0); R.put('i2',E('m2')+.05); R.put('m3',E('i2')+.02); R.put('i3',E('m3')+.12); R.put('b2b',E('i3')+.35)
@@ -25,8 +25,9 @@ def pencil(x,y): return f'<g transform="translate({x} {y}) rotate(38)"><path d="
 def deskshot(t,words,on,look=0,clock='1:47',**k):
     dx,dy=writing(t,on); 
     m=max_(-10,70,**{**dict(mt=.35,ml=.3,mv=1.05,mm='soft',mo=blink(t,[desk0+.9,wrote+.9])*.8,mb=0,mq=0,mr=5,my=4),**k})
-    return bedroom(8)+m+desk(1,clock)+paper(600,1690,-5,.44,words)+arm(f'M530 1330 C{600+dx} 1370 {650+dx} 1460 {630+dx} {1560+dy}','#98693F',104,1)+pencil(596+dx,1628+dy)+fist(618+dx,1590+dy,4,MSK,.92)+LAMP
+    return bedroom(8)+m+desk(1,clock)+paper(600,1690,-5,.44,words)+arm(f'M530 1330 C{600+dx} 1370 {650+dx} 1460 {630+dx} {1560+dy}','#98693F',104,1)+pencil(596+dx,1628+dy)+fist(618+dx,1590+dy,4,MSK,HAND['max'])+LAMP
 def reading(t,x=800,y=1300,k=.46,rot=3): return paper(x,y,rot,k,back=1)+fist(x-400*k*.98,y+60,70,WSK,.85)+fist(x+400*k*.98,y+50,-70,WSK,.85,-1)
+def table_(x): return g(x,'translate(540 1540) scale(.8) translate(-540 -1690)')      # everybody at lunch, one size
 def M(x,y,**k): return mias.pieces('E',x,y,**k)
 def frame(t):
     c=R.cap(t); br=f'translate(0 {.7*math.sin(t*1.5):.2f})'
@@ -34,11 +35,11 @@ def frame(t):
         k=[i for i,x in enumerate(MEET) if t>=x[0]][-1]; a,n=MEET[k]; hold=t>=E('a1'); u=t-a
         tone=[('#C97B5A','#EFE2CC'),('#6C86B8','#E9E3D2'),('#7FA06A','#EFE6CF'),('#4E9AA0','#F0DFC0')][k]
         ms=say(t,mA,'smile','smile') if k==3 else ('ah' if .1<u<.26 else 'ee' if .26<=u<.42 else 'smile')
-        b_,bo,h=M(772,860,mouth=ms,turn=.7,lx=.9,ly=-.35,o=blink(t,[2.9,4.9,6.6])*.98,by=key(u,0,(.02,-7,.12)),bq=1,rot=key(u,-2,(0,3,.18)))
+        mi=mia_(778,110,mouth=ms,turn=.7,lx=.9,ly=-.35,o=blink(t,[2.9,4.9,6.6])*.98,by=key(u,0,(.02,-7,.12)),bq=1,rot=key(u,-2,(0,3,.18)))
         tw=at('b1','met'); q=['soft','soft','flat','flat'][k]
         m=max_(-50,110,mB=br,ml=[.95,.95,.9,key(t,.8,(tw,-.1,.12))][k],mv=key(t,.3,(tw,0,.2)),mt=key(t,.7,(tw,-.6,.4)),mm=q,mo=[1,.92,.85,1][k]*(blink(t,[tw-.02,5.9])*.8 if k==3 else 1),mq=[2,3,4,key(t,5,(tw,-1,.3))][k],mr=key(t,2,(tw,-3,.4)) if k==3 else 2)
         tn=at('b1','twenty'); kk=pop(t,a-.12) if t<tn else 1+.14*max(0,1-abs(t-tn-.12)/.12)
-        z=key(t,1.22,(tw,1.34,.6)); return svg(hall(shift=0,sam=.55,tone=tone)+g(b_+g(bo,'translate(430 90)')+h,'translate(0 150)')+m+g(sticker(),'translate(-50 110)'),top=badge(f'MEETING #{n}',kk,w=640),cam=zoom(key(t,540,(tw,470,.6)),700,z,540,700),**c)
+        z=key(t,1.22,(tw,1.34,.6)); return svg(hall(shift=0,sam=.55,tone=tone)+mi+m+g(sticker(),'translate(-50 110)'),top=badge(f'MEETING #{n}',kk,w=640),cam=zoom(key(t,540,(tw,470,.6)),800,z,540,800),**c)
     if t<town0:                                                                      # deciding to cheat
         return svg(deskshot(t,2,desk0+.2<t<cheat-.5,mt=key(t,.35,(cheat-.35,-.7,.35)),ml=key(t,.3,(cheat-.4,-.1,.1)),mv=key(t,1.05,(cheat-.4,0,.1)),mm='soft' if t<cheat-.1 else 'side',mb=key(t,0,(cheat-.1,-9,.2)),mq=key(t,0,(cheat-.1,-3,.2))),cam=zoom(480,1000,key(t,1.12,(cheat-.3,1.3,.45))),**c)
     if t<q0:                                                                         # 3:03 from the window
@@ -49,9 +50,9 @@ def frame(t):
         return svg(bedroom(0,1)+m,cam=zoom(540,980,1.06,540,980),**c)
     if t<ask or t<pics-.05:                                                          # mom in his doorway, every day
         n,a=(18,every-.05) if t<day-.05 else (19,day-.05) if t<same-.05 else (20,same-.05); u=t-a; sp=t>=ask
-        p=parts(wB='translate(0 20)',wm=say(t,m2,'none') if sp else 'none',wt=key(t,.7,(ask+.4,.1,.35),(ask+1.1,.7,.3)),wl=key(t,.6,(ask+.35,-.5,.1),(ask+1.05,.9,.1)) if sp else [.5,-.3,.8][n-18],wv=.1 if sp else [.9,-.2,.2][n-18],wr=key(u,8,(0,3,.25)),wb=-5,wq=7,wo=blink(t,[ask+.36,ask+1.05]))
-        m=max_(-200,240,mB=br,mt=.8,ml=.95,mv=-.4,mm='flat',mo=[1,.85,.7][n-18],mq=[4,2,-1][n-18],mr=[2,3,5][n-18])
-        return svg(bedroom(0,1)+g(p.mom_body.replace('1540','2300'),'translate(0 20)')+p.mom_head+hoodie_(720,1330,.86)+fist(585,1212,20,'#EDB493',1.0)+fist(862,1212,-20,'#EDB493',1.0,-1)+m,top=badge(f'DAY {n}',pop(t,a-.12) if u<.3 else 1),cam=(0,60,1),**c)
+        mo_=dict(wm=say(t,m2,'none') if sp else 'none',wt=key(t,.7,(ask+.4,.1,.35),(ask+1.1,.7,.3)),wl=key(t,.6,(ask+.35,-.5,.1),(ask+1.05,.9,.1)) if sp else [.5,-.3,.8][n-18],wv=.1 if sp else [.9,-.2,.2][n-18],wr=key(u,8,(0,3,.25)),wb=-5,wq=7,wo=blink(t,[ask+.36,ask+1.05]))
+        m=max_(-215,200,mB=br,mt=.8,ml=.95,mv=-.1,mm='flat',mo=[1,.85,.7][n-18],mq=[4,2,-1][n-18],mr=[2,3,5][n-18])
+        return svg(bedroom(0,1)+mom_(800,200,front=hoodie_(730,1330,1.0)+fist(572,1194,20,'#EDB493',HAND['mom'])+fist(890,1194,-20,'#EDB493',HAND['mom'],-1),**mo_)+m,top=badge(f'DAY {n}',pop(t,a-.12) if u<.3 else 1),cam=(0,60,1),**c)
     if t<eve: return svg(portrait(1.0+.1*s5((t-pics)/1.6)),**c)                       # why are you in my pictures
     if t<note:                                                                       # it gets late
         off=t-dark; dk=0 if off<0 else 1 if off<.32 else 1-s5((off-.32)/.12); tight=t>=so-.05 and t<A['i3']-.06; mx_=shes-.08<=t<so-.05
@@ -76,53 +77,52 @@ def frame(t):
     if t<hate:                                                                       # the letter itself
         n=sum(t>=w-.05 for w in WORD[:11]); return svg(wood()+paper(540,1010,-2,1.18,min(11,n)),cam=zoom(520,800,1.3+.08*s5((t-dear)/4),540,740),**c)
     if t<snort:                                                                      # raisins
-        rz=at('b3','raisins'); fl=s5((t-rz-.38)/.3); b_,bo,h=M(660,900,mouth='smile' if t<hate+.25 else 'frown' if t<rz+.38 else 'none',turn=key(t,.8,(rz-.1,-.75,.25),(rz+.5,.5,.3)),lx=key(t,.8,(hate+.2,.9,.1),(rz-.1,-.9,.1),(rz+.5,.9,.1)),ly=.1,o=key(t,1,(rz-.05,.55,.15),(rz+.5,.9,.2)),bq=key(t,1,(hate+.25,-6,.2)),rot=key(t,2,(rz-.1,-9,.25),(rz+.5,2,.3)))
+        rz=at('b3','raisins'); fl=s5((t-rz-.38)/.3); mi=mia_(660,-60,mouth='smile' if t<hate+.25 else 'frown' if t<rz+.38 else 'none',turn=key(t,.8,(rz-.1,-.75,.25),(rz+.5,.5,.3)),lx=key(t,.8,(hate+.2,.9,.1),(rz-.1,-.9,.1),(rz+.5,.9,.1)),ly=.1,o=key(t,1,(rz-.05,.55,.15),(rz+.5,.9,.2)),bq=key(t,1,(hate+.25,-6,.2)),rot=key(t,2,(rz-.1,-9,.25),(rz+.5,2,.3)))
         fly=''.join(f'<ellipse cx="{330-220*fl*(1+.2*i)+i*30}" cy="{900-420*math.sin(min(1,fl*1.0)*2.2)+i*34+500*fl*fl}" rx="22" ry="16" fill="#5A3040" stroke="{INK}" stroke-width="5" transform="rotate({i*40} 330 900)"/>' for i in range(6)) if fl>0 else ''
-        return svg('<rect width="1080" height="2300" fill="#F0B7A8"/><circle cx="600" cy="900" r="620" fill="#F6CBBE"/>'+b_+g(bo,'translate(300 130)')+h+fly+raisins(key(t,-200,(hate,300,.25))-560*fl,1080-120*fl,-8-50*fl,1.2),cam=zoom(520,1000,1.22,540,860),**c)
+        return svg('<rect width="1080" height="2300" fill="#F0B7A8"/><circle cx="600" cy="900" r="620" fill="#F6CBBE"/>'+mi+fly+raisins(key(t,-200,(hate,290,.25))-560*fl,1120-120*fl,-8-50*fl,.8),cam=zoom(520,1000,1.22,540,860),**c)
     if t<terr:                                                                       # the snort
         sn=at('b3','snort'); L=at('b3','laugh'); lau=t>=sn-.1; bob=10*abs(math.sin((t-sn)*13))*(sn-.1<t<L+.45)
-        b_,bo,h=M(540,920+bob,mouth='smile' if not lau else ('open' if int((t-sn)*13/math.pi)%2 else 'ah'),turn=.1,lx=.1,o=-1 if lau else .9,by=-6,bq=-1,rot=key(t,2,(sn-.1,-6,.15)))
+        mi=mia_(540,-40+bob,mouth='smile' if not lau else ('open' if int((t-sn)*13/math.pi)%2 else 'ah'),turn=.1,lx=.1,o=-1 if lau else .9,by=-6,bq=-1,rot=key(t,2,(sn-.1,-6,.15)))
         k=pop(t,L-.05); tx=f'<g transform="translate(560 540) rotate(-7) scale({k})"><text text-anchor="middle" font-family="PX" font-size="180" fill="#FFD766" stroke="{INK}" stroke-width="30" paint-order="stroke">SNRK!</text></g>' if k else ''
-        return svg('<rect width="1080" height="2300" fill="#8FC7C2"/><circle cx="540" cy="940" r="640" fill="#A9D8D2"/>'+b_+g(bo,'translate(185 150)')+h+tx,cam=zoom(540,1000,1.22,540,880),**c)
+        return svg('<rect width="1080" height="2300" fill="#8FC7C2"/><circle cx="540" cy="940" r="640" fill="#A9D8D2"/>'+mi+tx,cam=zoom(540,1000,1.22,540,880),**c)
     if t<hid:                                                                        # geese
         ge=at('b3','geese'); pr=t>=which; pm=at('b3','promise')
-        b_,bo,h=M(655,510,k=.82,mouth=('none' if t<ge else 'ee') if not pr else ('small' if int(t*7)%3 else 'flat'),turn=key(t,-.2,(ge-.2,.55,.2)) if not pr else .1,lx=key(t,.2,(ge-.2,.75,.1)) if not pr else 0,ly=.75 if not pr else 0,o=1.12 if not pr else key(t,1.05,(pm,.72,.2)),pr=.6 if not pr else .85,by=-10 if not pr else 4,bq=6 if not pr else -7,rot=-3)
-        s=park()+in_tree(b_,g(bo,'translate(655 812) scale(.76) translate(-355 -1160)'),h)
-        go=goose(270,1590,1.05,look=1,honk=ge+.55<t<ge+.85 and not pr)
+        mi=dict(mouth=('none' if t<ge else 'ee') if not pr else ('small' if int(t*7)%3 else 'flat'),turn=key(t,-.2,(ge-.2,.55,.2)) if not pr else .1,lx=key(t,.2,(ge-.2,.75,.1)) if not pr else 0,ly=.75 if not pr else 0,o=1.12 if not pr else key(t,1.05,(pm,.72,.2)),pr=.6 if not pr else .85,by=-10 if not pr else 4,bq=6 if not pr else -7,rot=-3)
+        s=park()+in_tree_(**mi)
+        go=goose(270,1560,1.25,look=1,honk=ge+.55<t<ge+.85 and not pr)
         if pr:
-            up=s5((t-pm+.25)/.25); s+=g(arm('M505 900 C450 890 400 820 415 740',DEN,84,0)+fist(412,690,0,WSK,.95,up=1),f'translate(0 {260*(1-up):.0f})')
-            return svg(s,cam=zoom(590,620,1.75+.12*s5((t-which)/2.6),560,820),**c)
+            up=s5((t-pm+.25)/.25); s=park()+in_tree_(g(arm('M552 650 C520 700 474 690 480 590','#475488',56,1)+fist(480,566,0,WSK,HAND['mia']*SEAT*MIA,up=1),f'translate(0 {300*(1-up):.0f})') if up>.02 else '',**mi)
+            return svg(s,cam=zoom(600,560,2.25+.12*s5((t-which)/2.6),560,820),**c)
         return svg(s+go,**c)
     if t<opened:                                                                     # into the lunchbox
         it=at('b3','it'); lb=at('b3','lunchbox'); d=s5((t-it+.25)/.35); lid=1-s5((t-lb-.12)/.16); sq=1-.03*max(0,1-abs(t-lb-.3)/.08)
         return svg(wood('#E9A24C','#D48F3C')+g(lunchbox(540,1050,lid,1.25)+(folded(500,430+320*d,-14+8*d,1.2) if lid>.35 else '')+lunchbox(540,1050,lid,1.25,front=1),f'translate(0 {1250*(1-sq):.1f}) scale(1 {sq})'),**c)
     if t<climb:                                                                      # she reads it
         if watch<=t<read:
-            m=max_(180,130,mB=br,mt=.8,ml=.95,mv=.1,mm='soft',mo=1.05,mb=-9,mq=6,mr=key(t,0,(watch,6,.4)))
-            return svg(cafeteria()+m+table(1500,panel=1),cam=zoom(560,1000,1.15,540,900),**c)
+            m=table_(max__(190,110,mB=br,mt=.8,ml=.95,mv=.15,mm='soft',mo=1.05,mb=-9,mq=6,mr=key(t,0,(watch,6,.4))))
+            return svg(cafeteria()+m+table(1540,panel=1),cam=zoom(300,1080,1.5,540,900),**c)
         tight=t>=read; pl=s5((t-face-.35)/1.1); un=s5((t-at('b4','opened')+.05)/.25); sc=.55*math.sin(t*5.2) if t<face+.2 else 0
-        b_,bo,h=M(720,840,mouth='smile' if t<read else 'none' if t<face+.5 else 'small',turn=key(t,.1,(face+.9,.0,.2)),lx=sc if tight else 0,ly=.95,o=key(t,.82,(face+.3,1.16,.35)),pr=key(t,1,(face+.3,.5,.4)),by=key(t,0,(face+.3,-13,.3)),bq=key(t,0,(face+.3,3,.3)),rot=-2,pale=.62*pl); bo=bo.replace(WSK,mias.mix(WSK,'#F4F2F2',.62*pl))
-        pap=reading(t,720,1330,.5,2) if un>.05 else folded(720,1330,0,1.)
-        if .05<un<1: pap=g(pap,f'translate(0 {1330*(1-(.4+.6*un)):.1f}) scale(1 {.4+.6*un:.3f})')
-        mk=g(max_(0,0,mt=.8,ml=.95,mm='soft',mo=1.,mb=-7,mq=5),'translate(-40 520) scale(.62)')
-        return svg(cafeteria()+mk+table(1400,-40,520,1)+b_+g(bo,'translate(365 90)')+h+table(1540,panel=1)+lunchbox(200,1446,1,.58)+lunchbox(200,1446,1,.58,front=1)+pap,cam=(0,60,1) if not tight else zoom(730,900,1.45+.5*s5((t-read)/3.6),540,800),**c)
+        mi=dict(mouth='smile' if t<read else 'none' if t<face+.5 else 'small',turn=key(t,.1,(face+.9,.0,.2)),lx=sc if tight else 0,ly=.95,o=key(t,.82,(face+.3,1.16,.35)),pr=key(t,1,(face+.3,.5,.4)),by=key(t,0,(face+.3,-13,.3)),bq=key(t,0,(face+.3,3,.3)),rot=-2,pale=.62*pl)
+        pap=sheet_(355,1360,2) if un>.05 else folded(355,1360,0,1.)
+        if .05<un<1: pap=g(pap,f'translate(0 {1360*(1-(.4+.6*un)):.1f}) scale(1 {.4+.6*un:.3f})')
+        mk=max__(190,110,mt=.8,ml=.95,mv=.15,mm='soft',mo=1.,mb=-7,mq=5)
+        return svg(cafeteria()+table_(mk+mia_(820,110,**mi))+table(1540,panel=1)+lunchbox(235,1446,1,BOX*.8)+lunchbox(235,1446,1,BOX*.8,front=1)+table_(stand(820,110,MIA,355,pap)),cam=(0,60,1) if not tight else zoom(765,1150,1.6+.55*s5((t-read)/3.6),540,800),**c)
     if t<loud:                                                                       # up on the table
         up=s5((t-climb-.12)/.5); wide=t<yell; sh_=(6*math.sin(t*61),5*math.sin(t*47)) if spy<=t<spy+.36 else (0,0)
-        b_,bo,h=M(355,900,mouth='none' if t<j-.02 else say(t,mJ,'none','open'),turn=key(t,.2,(j+.75,-.6,.2),(spy,.5,.2)),lx=key(t,.2,(j+.7,-.7,.1),(spy,.6,.1)),o=1.08,pr=.8,by=5,bq=-9,rot=key(t,0,(yell,-5,.3),(j,2,.15),(spy,-3,.12)),pale=.62*(1-s5((t-climb)/.8)))
-        ar=arm('M585 1230 C720 1170 760 1010 740 890',DEN,112,1)+paper(790,670,9,.36,6)+fist(745,850,0,WSK,1.25)
-        st_=standing(h,bo,560,1410+560*(1-up),armx=ar,back=b_)
+        mi=dict(mouth='none' if t<j-.02 else say(t,mJ,'none','open'),turn=key(t,.2,(j+.75,-.6,.2),(spy,.5,.2)),lx=key(t,.2,(j+.7,-.7,.1),(spy,.6,.1)),o=1.08,pr=.8,by=5,bq=-9,rot=key(t,0,(yell,-5,.3),(j,2,.15),(spy,-3,.12)),pale=.62*(1-s5((t-climb)/.8)))
+        st_=standing_(705,1400+560*(1-up),.46,R=(700,880),front=raised(6),**mi)
         s=cafeteria()+f'<clipPath id="tp"><rect y="-400" width="1080" height="1800"/></clipPath>'+g(st_,'')+table(1400)+(crowd(1650,lambda i:key(t,60,(climb+.35+.06*i,0,.2))) if wide else '')
-        return svg(s,cam=(0,0,1) if wide else (lambda q:(q[0]+sh_[0],q[1]+sh_[1],q[2]))(zoom(565,720,key(t,1.5,(j-.02,1.75,.14),(spy-.02,2.1,.12)),540,820)),**c)
+        return svg(s,cam=(0,0,1) if wide else (lambda q:(q[0]+sh_[0],q[1]+sh_[1],q[2]))(zoom(725,570,key(t,2.0,(j-.02,2.35,.14),(spy-.02,2.8,.12)),540,820)),**c)
     if t<even:                                                                       # out loud, and he sinks
-        sk=key(t,0,(at('b5a','entire')-.1,330,1.3)); mth=['ah','ee','oh','small','open'][int(t*8)%5]
-        b_,bo,h=M(355,900,mouth=mth,turn=.1,lx=.35*math.sin(t*5),ly=.5,o=.8,by=2,bq=-6,rot=-3)
-        ar=reading(t,355,1290,.42,-2)
-        m=max_(170,430+sk,mB=br,mt=-.68,ml=-.1,mv=key(t,0,(at('b5a','cafeteria')+.3,-.4,.2)),mm='flat' if t<at('b5a','entire') else 'frown',mo=blink(t,[loud+.9])*key(t,.95,(at('b5a','entire'),.75,.5)),mq=key(t,3,(loud+1.2,8,.5)),mr=-3)
-        return svg(cafeteria()+standing(h+ar,bo,300,1210,k=.52,back=b_)+table(1200)+m+f'<path d="M-20 1760H1100V2300H-20Z" fill="#E9A24C" stroke="{INK}" stroke-width="8"/>',cam=(0,0,1),**c)
+        sk=key(t,-210,(at('b5a','entire')-.1,330,1.3)); mth=['ah','ee','oh','small','open'][int(t*8)%5]
+        mi=dict(mouth=mth,turn=.1,lx=.35*math.sin(t*5),ly=.5,o=.8,by=2,bq=-6,rot=-3)
+        HOLD=dict(L=(210,1420),R=(500,1420),front=sheet_(355,1370,-2))
+        m=max__(352,sk,mB=br,mt=-.68,ml=-.1,mv=key(t,0,(at('b5a','cafeteria')+.3,-.4,.2)),mm='flat' if t<at('b5a','entire') else 'frown',mo=blink(t,[loud+.9])*key(t,.95,(at('b5a','entire'),.75,.5)),mq=key(t,3,(loud+1.2,8,.5)),mr=-3)
+        return svg(cafeteria()+standing_(705,1200,.46,**HOLD,**mi)+table(1200)+g(m,'translate(340 1890) scale(.56) translate(-352 -1500)')+f'<path d="M-20 1850H1100V2300H-20Z" fill="#E9A24C" stroke="{INK}" stroke-width="8"/>',cam=(0,0,1),**c)
     if t<last:                                                                       # the goose part
-        k=pop(t,honk-.02); b_,bo,h=M(355,900,mouth=['ah','ee','oh','small'][int(t*8)%4] if t<honk-.1 else 'none',turn=key(t,.1,(honk+.05,-.6,.15)),lx=key(t,0,(honk,-.8,.08)),ly=key(t,.6,(honk,.5,.08)),o=key(t,.85,(honk,1.1,.1)),by=key(t,2,(honk,-8,.1)),bq=key(t,-6,(honk,3,.1)),rot=0)
+        k=pop(t,honk-.02); HOLD=dict(L=(210,1420),R=(500,1420),front=sheet_(355,1370,-2)); mi=dict(mouth=['ah','ee','oh','small'][int(t*8)%4] if t<honk-.1 else 'none',turn=key(t,.1,(honk+.05,-.6,.15)),lx=key(t,0,(honk,-.8,.08)),ly=key(t,.6,(honk,.5,.08)),o=key(t,.85,(honk,1.1,.1)),by=key(t,2,(honk,-8,.1)),bq=key(t,-6,(honk,3,.1)),rot=0)
         tx=f'<g transform="translate(390 1180) rotate(-9) scale({k})"><text text-anchor="middle" font-family="PX" font-size="165" fill="#fff" stroke="{INK}" stroke-width="30" paint-order="stroke">HONK!</text></g>' if k else ''
-        return svg(cafeteria()+standing(h+reading(t,355,1290,.42,-2),bo,600,1410,back=b_)+table(1400)+crowd(1650,lambda i:-70*s5((t-honk+.12)/.12) if i==1 else 0)+tx,**c)
+        return svg(cafeteria()+standing_(705,1400,.46,**HOLD,**mi)+table(1400)+crowd(1650,lambda i:-70*s5((t-honk+.12)/.12) if i==1 else 0)+tx,**c)
     if t<dug:                                                                        # posters
         ps=''.join(poster(x,y,r,k*pop(t,a)) for a,x,y,r,k in PO if t>=a); lk=posters+.45; cd=pop(t,posters+1.0)
         m=max_(180,key(t,1500,(lk-.25,760,.35)),mt=key(t,.6,(lk+.45,-.68,.3)),ml=key(t,.7,(lk+.4,-.1,.1)),mv=key(t,-.8,(lk+.4,0,.1)),mm='flat',mo=blink(t,[lk+.42])*.82,mq=3) if t>=lk-.25 else ''
@@ -130,11 +130,11 @@ def frame(t):
     if t<back:                                                                       # the trash
         up=key(t,0,(at('b6','dug')-.05,1,.5)); tr=at('b6','trash'); sm=at('b6','to')+.1; u=(t-sm)/.8; sam=430+680*u if 0<=u<=1 else None
         m=max_(10,620-400*up,mB=br,mt=key(t,.3,(tr+.5,.1,.4)),ml=.4,mv=.7,mm='flat' if t<tr+.5 else 'frown',mo=blink(t,[tr+.45,sm+.9])*.85,mq=key(t,2,(tr+.5,7,.4)),mr=6)
-        hd=g(paper(610,960,8,.34,99,crease=1,stain=1)+arm('M540 1560 C640 1480 660 1340 630 1200','#98693F',112)+fist(618,1130,0,MSK,1.1),f'translate(80 {70+1500*(1-s5((t-at("b6","letter")+.1)/.35)):.0f})')
-        return svg(classroom(sam)+m+hd+bin_(470,1480,1.5),**c)
+        hd=g(paper(640,930,8,PAPER,99,crease=1,stain=1)+arm('M540 1560 C640 1500 668 1380 650 1240','#98693F',108)+fist(642,1170,0,MSK,HAND['max']),f'translate(80 {70+1500*(1-s5((t-at("b6","letter")+.1)/.35)):.0f})')
+        return svg(classroom(sam)+m+hd+bin_(440,1480,1.6),**c)
     if t<three:                                                                      # something on the back
         w=at('b6',"didn't"); m=max_(180,60,mB=br,mt=key(t,-.2,(w,0,.2)),ml=0,mv=.95,mm='flat' if t<w else 'small',mo=key(t,.8,(at('b6','something'),.95,.2),(w,1.12,.2))*blink(t,[back+.4]),mb=key(t,0,(w,-12,.2)),mq=key(t,4,(w,3,.2)),mr=2)
-        return svg(classroom()+m+paper(540,1560,-3,.62,99,crease=1,stain=1)+fist(290,1570,70,MSK,1.15)+fist(790,1550,-70,MSK,1.15,-1),cam=zoom(540,1000,1.12+.12*s5((t-back)/3.2),540,860),**c)
+        return svg(classroom()+m+paper(540,1470,-3,PAPER,99,crease=1,stain=1)+fist(352,1530,70,MSK,HAND['max'])+fist(728,1512,-70,MSK,HAND['max'],-1),cam=zoom(540,1000,1.12+.12*s5((t-back)/3.2),540,860),**c)
     if t<you:                                                                        # try the song
         f=(t-turn)/.36; bk=f>=.5; sx=max(.03,abs(math.cos(math.pi*max(0,min(1,f)))))
         z=1+.2*s5((t-turn-.3)/3.2); return svg(wood('#6E5A6A','#5C4858')+paper(540,860,3,1.08,99,back=bk,song=(1,1,1),crease=1,stain=1,sx=sx)+'<path d="M1080 0 V2300 H820 L480 0Z" fill="#FFC890" opacity=".18"/>',cam=zoom(560,850,z,540,850),**c)

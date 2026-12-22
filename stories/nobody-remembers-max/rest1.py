@@ -1,6 +1,6 @@
 """Episode 1 after the hook: birthday, school, Mia, the sign, the freezer, and back round to 3:03."""
 import json,re,subprocess,numpy as np
-import os; from cast import *; from open2 import s5,key,blink; import mias
+import os; from cast import *; from open2 import s5,key,blink; import mias; from rig import mia_
 LOOK=os.environ.get('MIA','E')   # which Mia, see mias.py
 F=30; V='/home/user/out/voice/'
 W0={n:json.load(open(V+n+'.words.json')) for n in 'v1 v2 v3 v4 v5 m1 x1 a1'.split()}
@@ -79,11 +79,11 @@ def frame(t):
         md=say(t,mX,'soft','soft') if t<sad else ('flat' if t<sad+.35 else 'frown')
         m=max_(mx,110,mB=br,ml=.95,mv=.3,mt=.7,mm=md,mo=blink(t,[andm+1.3,hi-.3,sad])*key(t,.95,(sad,.75,.3)),mq=key(t,2,(sad,7,.35)),mb=key(t,-2,(hi-.1,-6,.2),(sad,1,.3)),mr=key(t,2,(hi-.1,-2,.3),(sad,5,.5)))
         turned=t>=hi-.15
-        mb_,mbod,mi=mias.pieces(LOOK,key(t,790,(hi-.3,772,.4)),860,mouth=say(t,mA,'calm' if not turned else 'smile','smile'),turn=key(t,-.8,(hi-.35,.7,.45)),lx=key(t,-.7,(hi-.45,.9,.12)),ly=key(t,0,(hi-.45,-.35,.12)),o=blink(t,[andm+.8,hi-.42,him+1.2])*.98,by=key(t,0,(him-.1,-6,.2)),bq=1,rot=key(t,-4,(hi-.35,3,.45)))
+        mi=mia_(key(t,792,(hi-.3,778,.4)),110,mouth=say(t,mA,'calm' if not turned else 'smile','smile'),turn=key(t,-.8,(hi-.35,.7,.45)),lx=key(t,-.7,(hi-.45,.9,.12)),ly=key(t,0,(hi-.45,-.35,.12)),o=blink(t,[andm+.8,hi-.42,him+1.2])*.98,by=key(t,0,(him-.1,-6,.2)),bq=1,rot=key(t,-4,(hi-.35,3,.45)))
         k=pop(t,best-.06)*(1-s5((t-isay+.1)/.22)); ph=photo(k*1.12,girl=mias.small(LOOK)) if k>.01 else ''
         dim=f'<rect width="1080" height="1920" fill="#14122A" opacity="{.45*min(1,k)}"/>' if k>.01 else ''
         z=key(t,1,(hi-.45,1.22,.5)); 
-        return svg(hall(sam=.55)+g(mb_+g(mbod,'translate(430 90)')+mi,'translate(0 150)')+m+g(sticker(),f'translate({mx} 110)'),top=dim+ph,cam=(540-540/z,700-700/z,z),capy=1570,**c)
+        return svg(hall(sam=.55)+mi+m+g(sticker(),f'translate({mx} 110)'),top=dim+ph,cam=(540-540/z,700-700/z,z),capy=1570,**c)
     if t<home-.1:                                                                    # the sign
         close=sign-.05<=t<shes-.1
         a=twenty-.06; b=miss-.1
