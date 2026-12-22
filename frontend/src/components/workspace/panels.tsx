@@ -196,7 +196,7 @@ export function ExportPanel() {
       {p.scenes.length > 0 && (
         <section className="border-t pt-5">
           <a className={buttonClass("secondary", "md", "w-full")} href={`/api/projects/${p.id}/bundle`} download><FileArchive />Download project files</a>
-          <p className="mt-2 text-xs text-faint">Every version, subtitle, picture, voice line and the project as JSON. About {bytes(p.assets.reduce((n, a) => n + a.size_bytes, 0))}.</p>
+          <p className="mt-2 text-xs text-faint">Every up-to-date version, subtitle, picture, voice line and the project as JSON. About {bytes(p.assets.reduce((n, a) => n + a.size_bytes, 0))}.</p>
         </section>
       )}
     </div>
