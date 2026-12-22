@@ -183,6 +183,21 @@ def test_idea_to_finished_film(studio, tmp_path):
     assert sum(n.endswith(".mp4") for n in names) == 3 and any(n.endswith("project.json") for n in names)
 
 
+def test_extra_version_is_marked_when_the_film_changes(studio):
+    pid = start(studio, visual_mix="motion")
+    studio.post(f"/api/projects/{pid}/exports", json={"aspect": "1:1", "resolution": "720p"})
+    work()
+
+    def flags():
+        return [e["outdated"] for e in studio.get(f"/api/projects/{pid}").json()["exports"]]
+    assert flags() == [False, False]
+    studio.post(f"/api/projects/{pid}/rerun", json={"stage": "edit"})
+    work()
+    assert flags() == [False, True]
+    names = zipfile.ZipFile(BytesIO(studio.get(f"/api/projects/{pid}/bundle").content)).namelist()
+    assert not any("1x1" in n for n in names)
+
+
 def test_old_rendered_shots_are_removed(settings, tmp_path):
     settings(data_dir=tmp_path)
     for name, age in (("old", 4 * 86400), ("new", 60)):

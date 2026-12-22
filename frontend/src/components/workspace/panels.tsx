@@ -167,6 +167,7 @@ export function ExportPanel() {
             <div className="flex items-center gap-2">
               <span className="font-medium">{e.aspect}, {e.resolution}</span>
               {e.is_master && <Badge>Main</Badge>}
+              {e.outdated && e.status === "ready" && <Badge tone="lamp">Older edit</Badge>}
               <span className="tnum ml-auto text-xs text-faint">{e.seconds ? clock(e.seconds) : ""}</span>
             </div>
             {(e.status === "rendering" || e.status === "queued") && <Bar value={e.progress} label="Rendering" className="mt-3" />}
@@ -176,7 +177,7 @@ export function ExportPanel() {
                 <a className={buttonClass("primary", "sm")} href={fileUrl(e.video_asset_id, true)} download><Download />Video</a>
                 {e.srt_asset_id && <a className={buttonClass("secondary", "sm")} href={fileUrl(e.srt_asset_id, true)} download>Subtitles</a>}
                 {e.poster_asset_id && <a className={buttonClass("secondary", "sm")} href={fileUrl(e.poster_asset_id, true)} download>Poster</a>}
-                {!e.is_master && <Button size="icon" variant="ghost" title="Render this version again" aria-label="Render this version again" disabled={locked} onClick={() => redo.mutate({ aspect: e.aspect, resolution: e.resolution })}><RefreshCw /></Button>}
+                {!e.is_master && <Button size={e.outdated ? "sm" : "icon"} variant={e.outdated ? "secondary" : "ghost"} title="Render this version again" aria-label="Render this version again" disabled={locked} onClick={() => redo.mutate({ aspect: e.aspect, resolution: e.resolution })}><RefreshCw />{e.outdated && "Update"}</Button>}
               </div>
             )}
           </li>

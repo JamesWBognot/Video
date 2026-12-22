@@ -24,7 +24,7 @@ With no API keys you can already paste a script under **My script** and get a na
 |---|---|---|
 | Script to finished film with built-in voice, score, motion graphics, captions | Working | Real films produced through the app, and again inside Docker |
 | Editor: rewrite a line, change a graphic, reorder, pauses, themes, re-render only what changed | Working | Driven in Chrome |
-| 9:16, 16:9, 1:1, 4:5; 720p to 4K; MP4, SRT, poster, project bundle | Working | 9:16, 16:9 and 1:1 at 720p and 1080p rendered. 4K and 4:5 use the same code and were not rendered |
+| 9:16, 16:9, 1:1; 720p to 4K; MP4, SRT, poster, project bundle | Working | 9:16, 16:9 and 1:1 at 720p and 1080p rendered. 4K uses the same code and was not rendered |
 | Accounts, isolation between workspaces, encrypted keys, budgets, credits | Working | Automated tests |
 | Idea to film: sourced research, script, storyboard, take review, retries, budget pause | Working against stand-ins | Automated test of the whole pipeline with fake Claude and Gemini replies |
 | Claude, Gemini, ElevenLabs, Kling, fal, Pexels, Wikimedia adapters | **Not yet run with live accounts** | Contract tests against each provider's published API |

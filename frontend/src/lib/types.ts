@@ -60,7 +60,7 @@ export type Asset = {
 
 export type Export = {
   id: string; aspect: Aspect; resolution: Resolution; status: "queued" | "rendering" | "ready" | "failed"; progress: number;
-  error: string | null; is_master: boolean; video_asset_id: string | null; poster_asset_id: string | null;
+  error: string | null; is_master: boolean; outdated?: boolean; video_asset_id: string | null; poster_asset_id: string | null;
   srt_asset_id: string | null; seconds: number | null; updated_at: string;
   project_id?: string; project_title?: string; size_bytes?: number | null;
 };

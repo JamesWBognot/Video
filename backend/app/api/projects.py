@@ -148,6 +148,12 @@ def show(p: Proj, db: DB):
     cut = timeline.build(scenes) if scenes else None
     at = {s.scene_id: s for s in cut.shots} if cut else {}
     master = next((e for e in exports if e.is_master), None)
+    made = {a.id: a.created_at for a in assets}
+    newest = made.get(master.video_asset_id) if master else None
+
+    def outdated(e: Export) -> bool:  # an extra version rendered before the main one was last re-rendered
+        return bool(not e.is_master and newest and e.video_asset_id in made and made[e.video_asset_id] < newest)
+
     jobs = dict(db.execute(select(Job.kind, func.count()).where(Job.project_id == p.id, Job.status.in_(("queued", "running"))).group_by(Job.kind)).all())
     return {
         **card(p, master.poster_asset_id if master else None, len(scenes), master),
@@ -158,7 +164,7 @@ def show(p: Proj, db: DB):
             "overlay": s.overlay, "sfx": s.sfx, "transition": s.transition, "pause_after": s.pause_after, "clip_in": s.clip_in, "status": s.status, "error": s.error,
             "voice_asset_id": s.voice_asset_id, "visual_asset_id": s.visual_asset_id, "sfx_asset_id": s.sfx_asset_id, "voice_seconds": s.voice_seconds,
             "start": at[s.id].start, "seconds": at[s.id].seconds, "review": s.review} for s in scenes],
-        "assets": [asset_json(a) for a in assets], "exports": [export_json(e) for e in exports],
+        "assets": [asset_json(a) for a in assets], "exports": [{**export_json(e), "outdated": outdated(e)} for e in exports],
         "events": [{"id": e.id, "stage": e.stage, "level": e.level, "message": e.message, "at": e.created_at} for e in log],
     }
 
@@ -470,13 +476,13 @@ def new_export(body: NewExport, p: Proj, ws: WS, db: DB):
 
 @router.get("/projects/{project_id}/bundle")
 def bundle(p: Proj, db: DB):
-    """Everything in one zip: finished files, subtitles, every asset used, and the project as JSON."""
+    """Everything in one zip: finished files of the current edit, subtitles, every asset used, and the project as JSON."""
     data = show(p, db)
     slug = re.sub(r"[^a-z0-9]+", "-", p.title.lower()).strip("-")[:60] or "video"
     f = tempfile.NamedTemporaryFile(suffix=".zip", delete=False)  # noqa: SIM115
     with zipfile.ZipFile(f, "w", zipfile.ZIP_STORED) as z:
         used = {i for s in data["scenes"] for i in (s["voice_asset_id"], s["visual_asset_id"], s["sfx_asset_id"]) if i} | {p.music_asset_id}
-        for e in data["exports"]:
+        for e in (e for e in data["exports"] if not e["outdated"]):
             for i, name in ((e["video_asset_id"], "mp4"), (e["srt_asset_id"], "srt"), (e["poster_asset_id"], "jpg")):
                 if i:
                     z.write(storage().local(db.get(Asset, i).storage_key), f"{slug}/{slug}-{e['aspect'].replace(':', 'x')}-{e['resolution']}.{name}")
