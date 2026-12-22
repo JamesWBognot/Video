@@ -37,8 +37,11 @@ def number(T,cue):
     nightstreet(); h,W=house13(); area((-12,38,12),2600,5,(.7,.8,1),to=(0,54,3)); c=Cam(34); n=text("13",1.1,(0,56-2.75,4.3),"E8E2D0",font="Anton-Regular.ttf",emit=.25); s=cue("thirteen")-.05
     def up(t): x=(t-s)/.15; n.scale=(max(.001,back(x)),)*3 if x>0 else (.001,)*3; c.set((lerp(-2,1.5,t/T),lerp(39,42,t/T),2.4),(0,54,3.3))
     return up
+def plate(x,y):
+    e=empty((x,y,1.64)); cyl(.42,.05,(0,0,.03),"FFFFFF",e); [ball((.22,.22,.1),(.12*math.cos(i*1.3),.12*math.sin(i*1.3),.1),"E9B44C",e,12) for i in range(5)]; return e
 def askmom(T,cue):
-    ep1.kitchen(); ep1.table(); c=Cam(36); k=Char(**KID,at=(-1.0,.9),face=.45); box((1.1,1.0,1.2),(-1.0,.9,.6),'8A5A3A',None,.1); m=Char(**MOM,at=(1.05,.9),face=-.4); ep1.mug(m.arm[-1],(0,-.15,-1.15)); s=cue("nobody")
+    ep1.kitchen(); ep1.table(); plate(.42,-1.1); plate(1.38,-1.1)  # three plates, two people: paid off in part 11
+    c=Cam(36); k=Char(**KID,at=(-1.0,.9),face=.45); box((1.1,1.0,1.2),(-1.0,.9,.6),'8A5A3A',None,.1); m=Char(**MOM,at=(1.05,.9),face=-.4); ep1.mug(m.arm[-1],(0,-.15,-1.15)); s=cue("nobody")
     def up(t): k.m="flat"; k.b=-.6; k.look=(.8,.5); k.pose(t,z=1.25,talk=t<cue("She"),arms={-1:(.9,.4),1:(.9,.4)}); m.m="smile"; m.look=(-.5,-.4) if t<s else (0,0); m.pose(t,talk=t>s and t<s+.4,arms={-1:(1.45,-.1),1:(.8,0)},head=(0,.12*ramp(t,s,.3),0)); y=ease(t/T); c.set((-.1,-11.0+1.2*y,3.3),(.1,.5,2.65))
     return up
 def knock(T,cue):

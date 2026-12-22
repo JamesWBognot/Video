@@ -6,7 +6,7 @@ for ep in sys.argv[1:]:
     for S in P["shots"]:
         T=S["end"]-S["start"]
         def cue(w,k=0,S=S): return [x[1] for x in S["words"] if x[0].strip('.,!?…').lower()==w.lower()][k]-S["start"]
-        kit.reset(); up=getattr(E,{"list":"lst","garden":"garden_shot","off":"off_","back":"back_"}.get(S["name"],S["name"]))(T,cue); sc=bpy.context.scene
+        kit.reset(); up=getattr(E,{"list":"lst","garden":"garden_shot","off":"off_","back":"back_","house":"house_"}.get(S["name"],S["name"]))(T,cue); sc=bpy.context.scene
         for x in (0,.12,.3,.5,.7,.88,.99):
             up(T*x); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); C=sc.camera.matrix_world; n=0
             for dx,dy in ((0,0),(-.15,.25),(.15,.25),(-.15,-.25),(.15,-.25)):

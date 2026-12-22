@@ -5,7 +5,7 @@ import kit,bpy,importlib; from look import config
 ep=sys.argv[1]; E=importlib.import_module(ep); O=f"/home/user/out/{ep}"; P=json.load(open(O+"/plan.json")); FPS=24; STEP=16
 NIGHT=getattr(E,"NIGHT",None) or {"hook","awake","clock","lights","down","bigger","miahouse","lift","scream","stopped","points"}
 still=len(sys.argv)>2 and sys.argv[2]=="still"; only=sys.argv[3:] if still else sys.argv[2:]; os.makedirs(O+"/claims",exist_ok=True)
-fn=lambda n:getattr(E,{"list":"lst","garden":"garden_shot","off":"off_","back":"back_"}.get(n,n))
+fn=lambda n:getattr(E,{"list":"lst","garden":"garden_shot","off":"off_","back":"back_","house":"house_"}.get(n,n))
 def claim(k):
     try: os.close(os.open(f"{O}/claims/{k}",os.O_CREAT|os.O_EXCL)); return True
     except FileExistsError: return False

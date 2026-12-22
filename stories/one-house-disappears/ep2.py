@@ -1,6 +1,7 @@
 from town import *
 NIGHT={"wests","ran","hole","board","pile","first","second","over","tries","stops","one","warning","words","behind","asked"}
 NOCAP={"words"}
+CAPY={"same":.505,"stops":.84}
 LINES=[
 ("hook","Someone wrote in my notebook while I was asleep. And it was me.",.15),
 ("same","Same letters. Same pencil. Same wobbly G.",.15),

@@ -68,7 +68,7 @@ def edit(ep,only=()):
     lerp_=lambda a,b,x:a+(b-a)*x
     if only: [frame(int(i)).save(f"/tmp/{ep}_{i}.jpg") for i in only]; return
     miss=[i for i in range(n) if not os.path.exists(f"{O}/frames/{i:05d}.jpg")]; assert not miss,(len(miss),miss[:5])
-    p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",O+"/mix.wav","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","192k","-t",str(n/FPS),"-movflags","+faststart",O+f"/{ep}.mp4"],stdin=subprocess.PIPE)
+    p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",O+"/mix.wav","-c:v","libx264","-preset","faster","-crf","17","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","320k","-t",str(n/FPS),"-movflags","+faststart",O+f"/{ep}.mp4"],stdin=subprocess.PIPE)
     from concurrent.futures import ThreadPoolExecutor
     for s in range(0,n,48):
         with ThreadPoolExecutor(4) as x:
