@@ -59,10 +59,10 @@ class Street:
         if L: L.hide_render=not on
 class Hand:
     """A gigantic blocky hand. Origin at the palm centre, fingers pointing down (-Z)."""
-    def __init__(s,skin="F2B78A",sleeve="7B5BD6",k=1):
+    def __init__(s,skin="F2B78A",sleeve="7B5BD6",k=1,trim=("FFD84D","FF8FB3")):
         s.r=empty(); s.r.scale=(k,)*3; s.k=k; box((6.2,2.0,5.4),(0,0,1.6),skin,s.r,.7,rough=.45); box((5.2,2.3,3),(0,0,5),skin,s.r,.7); 
         cyl(3.5,34,(0,0,23.5),sleeve,s.r,r2=5,seg=40)
-        for i in range(8): cyl(3.62+i*.16,.9,(0,0,7.2+i*3.6),"FFD84D" if i%2==0 else "FF8FB3",s.r,seg=40)
+        for i in range(8): cyl(3.62+i*.16,.9,(0,0,7.2+i*3.6),trim[i%2],s.r,seg=40)
         cyl(3.9,1.4,(0,0,6.3),"FFFFFF",s.r,seg=40); s.f=[]
         for i in range(4):
             a=empty((-2.3+i*1.53,0,-.9),s.r); L=3.0 if i in (1,2) else 2.5; box((1.36,1.7,L),(0,0,-L/2+.3),skin,a,.5,rough=.45); b=empty((0,0,-L+.45),a); box((1.32,1.6,L*.85),(0,0,-L*.4+.2),skin,b,.5,rough=.45); box((.9,.12,.9),(0,-.8,-L*.6+.2),"F9D7BE",b,.05,rough=.25); s.f.append((a,b))

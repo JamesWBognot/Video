@@ -161,7 +161,7 @@ def count(T,cue):
         c.set((0,lerp(0,8,ease(t/T)),30),(0,300,22))
     return up
 def eleven(T,cue):
-    S=lilyroom(); H=bigstreet(); c=Cam(44); A=Hand(skin="8A5638",sleeve="E5484D",k=4.4); s=.15; k=Char(**PJ,at=(.6,-2),face=pi); area((-6,-14,14),1100,6,(1,.88,.7),to=(0,0,2)); area((120,120,260),900000,60,(.7,.8,1),to=(0,300,40)); j=8; p=H[j].location.copy(); e=cue("eleven")
+    S=lilyroom(); H=bigstreet(); c=Cam(44); A=Hand(sleeve="6FA8F5",k=4.4,trim=("6FA8F5","6FA8F5")); s=.15; k=Char(**PJ,at=(.6,-2),face=pi); area((-6,-14,14),1100,6,(1,.88,.7),to=(0,0,2)); area((120,120,260),900000,60,(.7,.8,1),to=(0,300,40)); j=8; p=H[j].location.copy(); e=cue("eleven")
     def up(t):
         x=max(0,t-e+.1); z=170*ease(x/1.7); A.set((p[0],p[1],(p[2]+49+z) if x else lerp(260,p[2]+49,ease(t/(e-.1)))),.6 if x else .25,.5,(0,0,0)); H[j].location=(p[0],p[1],p[2]+z); H[j].rotation_euler=(0,.09*math.sin(t*4)*(x>0),0); k.b=-1; k.pose(t,still=True,head=(-.15,0,0)); y=ease(t/T); c.set((0,lerp(-10,-12,y),2.9),(0,104,lerp(26,33,y)),shake=.05 if 0<x<.4 else 0,t=t)
     return up

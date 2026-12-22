@@ -4,7 +4,7 @@ import kit,bpy,importlib; from look import config
 ep=sys.argv[1]; E=importlib.import_module(ep); O=f"/home/user/out/{ep}"; P=json.load(open(O+"/plan.json")); FPS=24
 NIGHT=getattr(E,"NIGHT",None) or {"hook","awake","clock","lights","down","bigger","miahouse","lift","scream","stopped","points"}
 still=len(sys.argv)>2 and sys.argv[2]=="still"; only=sys.argv[3:] if still else sys.argv[2:]
-fn=lambda n:getattr(E,{"list":"lst","garden":"garden_shot","off":"off_"}.get(n,n))
+fn=lambda n:getattr(E,{"list":"lst","garden":"garden_shot","off":"off_","back":"back_"}.get(n,n))
 for S in P["shots"]:
     if only and S["name"] not in only: continue
     a,b=round(S["start"]*FPS),round(S["end"]*FPS)
