@@ -77,7 +77,7 @@ def retimer(ep):
         t=i/FPS+1e-4; m=next((m for m in M if m[0]<=t<m[1]),M[-1]); f=min(max(float(np.interp(t,m[4],m[5]))*FPS,m[2]),m[3]); a=int(f); return im(mix(a,min(a+1,m[3]),f-a if a<m[3] else 0))
     return get
 def edit(ep,only=()):
-    from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter
+    from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter; import cv2
     O=out(ep); P=json.load(open(O+"/plan.json")); W,H=1080,1920; F="/home/user/video/backend/assets/fonts/"; C=[]; num=ep[2:]
     src=open(f"/home/user/series/{ep}.py").read(); m=re.search(r"^NOCAP=(\{.*?\})",src,re.M); NC=eval(m[1]) if m else set(); m=re.search(r"^CAPY=(\{.*?\})",src,re.M); CY=json.load(open(O+"/capy.json")) if os.path.exists(O+"/capy.json") else {}; CY.update(eval(m[1]) if m else {}); YS=[]
     for s in P["shots"]:
@@ -100,7 +100,7 @@ def edit(ep,only=()):
     pf=ImageFont.truetype(F+"Poppins-ExtraBold.ttf",46); tag=Image.new("RGBA",(300,92),(0,0,0,0)); d=ImageDraw.Draw(tag); d.rounded_rectangle((0,0,299,91),46,fill="#FFE03A"); d.text((150,46),f"PART {num}",font=pf,fill="#14141C",anchor="mm")
     n=round(P["total"]*FPS); src_frame=retimer(ep)
     def frame(i):
-        im=src_frame(i).resize((W,H),Image.LANCZOS); im=ImageEnhance.Color(im).enhance(1.28); im=ImageEnhance.Brightness(im).enhance(1.07); im=im.filter(ImageFilter.UnsharpMask(1.8,60,2)); t=i/FPS
+        a=np.asarray(ImageEnhance.Brightness(ImageEnhance.Color(src_frame(i)).enhance(1.28)).enhance(1.07)); a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4); im=Image.fromarray(cv2.addWeighted(a,1.6,cv2.GaussianBlur(a,(0,0),1.8),-.6,0)); t=i/FPS
         if t<2.6: im.paste(tag,((W-300)//2,int(lerp_(-100,190,min(1,t/.18)))),tag)
         for ci,c in enumerate(C):
             if c[0][1]-.02<=t<END[ci]:
