@@ -3,6 +3,7 @@ from ep3 import openroom
 from ep9 import nightstreet
 from ep10 import house13,lamp0,empt,crowd,wave,plate
 import ep1
+CAPY={"forgot":.82,"wobbly":.86}
 LINES=[
 ("hook","There's a boy on my street, and nobody can see him but me.",.2),
 ("asked","I asked Mia who he was. She said, who?",.25),

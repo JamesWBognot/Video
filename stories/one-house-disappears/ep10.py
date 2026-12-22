@@ -3,6 +3,7 @@ from ep3 import openroom
 from ep5 import MPJ
 from ep9 import nightstreet
 import ep1
+CAPY={"half":.8,"rest":.8}
 LINES=[
 ("hook","A new house appeared on our street, and nobody built it.",.2),
 ("number","Number thirteen. No mailbox, no name.",.15),
