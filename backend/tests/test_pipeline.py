@@ -1,6 +1,9 @@
 """The whole pipeline, from an idea to a finished file. The two paid providers are replaced by fakes; everything
 else (queue, narration timing, rendering, mixing, checks, exports) is real."""
+import os
 import subprocess
+import tempfile
+import time
 import zipfile
 from io import BytesIO
 
@@ -12,7 +15,7 @@ from PIL import Image
 from app import queue
 from app.db import session_scope
 from app.models import Job, Project, Publication, Scene, now
-from app.pipeline import director, schemas
+from app.pipeline import director, finishing, schemas
 from app.providers import registry
 from app.providers.base import ContentRejected, Cost, MediaResult, ReasoningResult, VideoTask, VoiceResult
 from app.providers.local_audio import BuiltinAudio
@@ -106,6 +109,7 @@ class FakeVoice(BuiltinAudio):
 def studio(client, monkeypatch):
     fakes = {"claude": FakeClaude(), "gemini": FakeGemini(), "builtin": FakeVoice()}
     fakes["claude"].reviews = []
+    monkeypatch.setattr(tempfile, "tempdir", "/dev/shm")  # another disk than the data folder, as in Docker
     monkeypatch.setattr(registry, "_client", lambda provider, key: fakes[provider])
     monkeypatch.setattr("app.providers.local_voice.installed", lambda: True)
     monkeypatch.setattr(director.finishing, "assemble", _fast(director.finishing.assemble))
@@ -177,6 +181,17 @@ def test_idea_to_finished_film(studio, tmp_path):
     assert not p["needs_render"] and [e["status"] for e in p["exports"]] == ["ready", "ready"]
     names = zipfile.ZipFile(BytesIO(studio.get(f"/api/projects/{pid}/bundle").content)).namelist()
     assert sum(n.endswith(".mp4") for n in names) == 3 and any(n.endswith("project.json") for n in names)
+
+
+def test_old_rendered_shots_are_removed(settings, tmp_path):
+    settings(data_dir=tmp_path)
+    for name, age in (("old", 4 * 86400), ("new", 60)):
+        d = tmp_path / "shots" / name
+        d.mkdir(parents=True)
+        (d / "a.mp4").touch()
+        os.utime(d, (time.time() - age,) * 2)
+    finishing.drop_old_shots()
+    assert [d.name for d in (tmp_path / "shots").iterdir()] == ["new"]
 
 
 def test_refused_footage_falls_back_to_the_still(studio):

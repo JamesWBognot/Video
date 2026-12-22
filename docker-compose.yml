@@ -1,0 +1,79 @@
+name: reelforge
+
+x-backend: &backend
+  image: reelforge-backend
+  build: ./backend
+  env_file: .env
+  environment: &env
+    RF_ENV: ${RF_ENV:-production}
+    RF_DATABASE_URL: postgresql+psycopg://reelforge:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/reelforge
+  volumes:
+    - files:/data
+    - models:/models
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: reelforge
+      POSTGRES_DB: reelforge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reelforge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Runs once per start: updates the database and downloads the built-in voice the first time.
+  setup:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli setup-voice"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    <<: *backend
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # Add capacity with: docker compose up -d --scale worker=3
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    stop_grace_period: 30s
+
+  web:
+    image: reelforge-web
+    build: ./frontend
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_started }
+    restart: unless-stopped
+
+volumes:
+  db:
+  files:
+  models:
+  caddy:

@@ -1,0 +1,13 @@
+# DOMAIN=video.example.com gets an HTTPS certificate by itself. DOMAIN=:80 serves plain HTTP, for a local trial only.
+{$DOMAIN::80} {
+	encode zstd gzip
+	@secure expression `{scheme} == "https"`
+	header @secure Strict-Transport-Security "max-age=31536000"
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     s3_region: str = "us-east-1"
     s3_access_key: str = ""
     s3_secret_key: str = ""
+    s3_cache_gb: float = 20  # local working copies kept by each worker
     max_upload_mb: int = 500
 
     # Platform-level provider keys. A workspace can override each with its own (Settings > Integrations).

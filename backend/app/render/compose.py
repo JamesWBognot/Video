@@ -3,6 +3,7 @@ import hashlib
 import json
 import multiprocessing
 import os
+import shutil
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -214,7 +215,10 @@ def assemble(cut: Cut, sources: list[ShotSource], audio: Path, look: Look, w: in
             jobs = {pool.submit(render_shot, *args): path for path, args in todo.items()}
             try:
                 for f in as_completed(jobs):
-                    f.result().replace(jobs[f])
+                    made, kept = f.result(), jobs[f]
+                    part = kept.with_name(f"{made.parent.name}-{kept.name}.part")
+                    shutil.move(made, part)  # the cache is often on another disk than the working folder
+                    part.replace(kept)
                     done += 1
                     progress(0.6 * done / len(files))
             except BaseException:

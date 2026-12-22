@@ -9,7 +9,7 @@ import uuid
 from . import logs, queue
 from .config import get_settings
 from .db import session_scope
-from .pipeline import director
+from .pipeline import director, finishing
 from .services import channels
 
 log = logging.getLogger("reelforge.worker")
@@ -55,7 +55,7 @@ class Worker:
         threads = [threading.Thread(target=self.lane, args=("generate",), daemon=True) for _ in range(s.worker_generate_threads)]
         threads += [threading.Thread(target=self.lane, args=("render",), daemon=True) for _ in range(s.worker_render_threads)]
         threads += [threading.Thread(target=self.every, args=a, daemon=True) for a in (
-            (20, lambda db: queue.renew(db, list(self.running), self.name)), (30, queue.reap), (5, channels.tick))]
+            (20, lambda db: queue.renew(db, list(self.running), self.name)), (30, queue.reap), (5, channels.tick), (3600, finishing.drop_old_shots))]
         for t in threads:
             t.start()
         log.info("worker %s ready", self.name)

@@ -74,7 +74,7 @@ ORDER: dict[Capability, tuple[str, ...]] = {
     "video": ("gemini", "kling", "fal"),
     "image": ("gemini", "fal"),
     "voice": ("elevenlabs", "builtin"),
-    "music": ("elevenlabs", "gemini", "builtin"),
+    "music": ("gemini", "elevenlabs", "builtin"),
     "sfx": ("elevenlabs", "builtin"),
     "stock_video": ("pexels",),
     "stock_image": ("wikimedia", "pexels"),

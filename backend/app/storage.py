@@ -1,6 +1,7 @@
 """File storage behind one small interface: local disk for development, any S3-compatible store in production."""
 import shutil
 import tempfile
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -48,19 +49,33 @@ class S3Storage:
             config=Config(signature_version="s3v4", retries={"max_attempts": 5, "mode": "standard"}),
         )
         self.cache = Path(tempfile.gettempdir()) / "reelforge-s3-cache"
+        self.cache_bytes = int(s.s3_cache_gb * 1e9)
 
     def put(self, key: str, src: Path, mime: str) -> None:
         self.client.upload_file(str(src), self.bucket, key, ExtraArgs={"ContentType": mime})
 
     def local(self, key: str) -> Path:
         dst = self.cache / key
-        if not dst.exists():
+        if dst.exists():
+            dst.touch()  # recently used files are kept
+        else:
             dst.parent.mkdir(parents=True, exist_ok=True)
             fd = tempfile.NamedTemporaryFile(dir=dst.parent, delete=False)
             fd.close()
             self.client.download_file(self.bucket, key, fd.name)
+            self._trim()
             Path(fd.name).replace(dst)
         return dst
+
+    def _trim(self) -> None:
+        """Keep the working copies under the limit, oldest first, never one that a running job may be reading."""
+        files = sorted((f.stat().st_mtime, f.stat().st_size, f) for f in self.cache.rglob("*") if f.is_file())
+        extra = sum(size for _, size, _ in files) - self.cache_bytes
+        for mtime, size, f in files:
+            if extra <= 0 or time.time() - mtime < 7200:
+                return
+            f.unlink(missing_ok=True)
+            extra -= size
 
     def url(self, key: str, filename: str | None = None) -> str | None:
         params = {"Bucket": self.bucket, "Key": key}

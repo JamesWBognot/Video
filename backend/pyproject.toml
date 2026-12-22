@@ -11,7 +11,12 @@ dependencies = [
   "skia-python>=138", "kokoro-onnx>=0.6.1", "onnx>=1.17",
 ]
 [dependency-groups]
-dev = ["pytest>=8", "respx>=0.21", "ruff>=0.6"]
+dev = [
+    "moto[s3,server]>=5.2.7",
+    "pytest>=8",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
 
 [tool.ruff]
 line-length = 110

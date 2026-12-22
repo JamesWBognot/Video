@@ -1,5 +1,8 @@
 """Stages 6-8: edit, quality control, export."""
 import logging
+import os
+import shutil
+import time
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -35,6 +38,14 @@ def _master(run: Run) -> str:
         e.status, e.progress, e.error = "rendering", 0, None
         db.flush()
         return e.id
+
+
+def drop_old_shots(db=None, keep_days: float = 3) -> None:
+    """Rendered shots only make the next edit faster. Remove those of films nobody has edited for a while."""
+    root = get_settings().data_dir / "shots"
+    for d in root.iterdir() if root.exists() else ():
+        if time.time() - d.stat().st_mtime > keep_days * 86400:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 def render_export(run: Run, export_id: str) -> None:
@@ -78,6 +89,8 @@ def render_export(run: Run, export_id: str) -> None:
                           edit.get("music_db", -17), edit.get("sfx_db", 0))
         look = Look(THEMES[edit.get("theme", "midnight")], edit.get("caption_style", "bold"), edit.get("captions", True), edit.get("grain", 4), edit.get("grade", "cinematic"))
         cache = get_settings().data_dir / "shots" / run.id
+        cache.mkdir(parents=True, exist_ok=True)
+        os.utime(cache)
         out = assemble(cut, sources, track, look, w, h, tmp, cache, tmp / "film.mp4", progress)
         poster = grab(out, min(cut.shots[0].start + cut.shots[0].seconds * 0.7, cut.total / 2), tmp / "poster.jpg", 720)
         srt = tmp / "captions.srt"
