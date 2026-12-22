@@ -10,5 +10,7 @@ def cut(src,new,a,b):
         if tag: tag=q!=']'; continue
         if a<=x<b: c.append(q); s.append(x-a); e.append(y-a)
     json.dump({'alignment':{'characters':c,'character_start_times_seconds':s,'character_end_times_seconds':e}},open(V+new+'.json','w'))
-cut('a1','hia',.08,.78); cut('b2','b2a',0,4.4); cut('b2','b2b',4.5,8.4)
-cut('b5n','b5a',0,6.0); cut('b5','b5b',5.42,8.6)
+if __name__=='__main__':
+    cut('a1','hia',.08,.78); cut('b2','b2a',0,4.4); cut('b2','b2b',4.5,8.4)
+    cut('b5n','b5a',0,6.0); cut('b5','b5b',5.42,8.6)
+    cut('c7','c7a',0,2.06); cut('c7','c7b',2.06,3.8)
