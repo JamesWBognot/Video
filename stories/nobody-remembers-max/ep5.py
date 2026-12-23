@@ -72,14 +72,14 @@ def frame(t):
         mi=mi_(mouth=say(t,mk['n5'] if t>=kp else mk['n4'],'none','none') if t<w_ else 'smile',turn=.75,lx=key(t,.9,(jt-.5,.2,.12),(jt,.95,.12)),ly=key(t,-.3,(jt-.5,.7,.12),(jt,-.4,.12)),o=blink(t,[qt+1,kp+1.3]),by=-6,bq=key(t,2,(kp,6,.2),(w_+1.6,0,.3)),rot=key(t,2,(qt+.8,6,.4),(w_+2,-3,.4)),extra=stick())
         wm=at('q2','worth')
         m=mx(mt=key(t,.7,(q23+.1,-.1,.3),(kp,.6,.3),(w_+.2,.0,.3),(wm,.75,.3)),ml=key(t,.95,(q23+.05,.1,.1),(kp,.9,.1),(w_+.15,-.1,.1),(wm,.95,.1)),mv=key(t,0,(q23+.05,.8,.1),(kp,.1,.1),(w_+.15,.7,.1),(wm,0,.1)),mm=say(t,mk['q2'],'soft','soft') if t>=w_ else say(t,mk['q1b'],'soft','flat') if t>=q23 else 'soft',mo=blink(t,[q23+.03,kp+1,wm-.02]),mb=-3,mq=key(t,3,(q23,6,.3)),mr=key(t,2,(q23,6,.4),(kp,2,.4),(w_,6,.4),(wm,0,.4)))
-        cx=key(t,680,(q23-.05,430,.22),(kp-.05,680,.22),(w_-.05,430,.22),(wm+.35,540,.6)); z=key(t,1.25,(wm+.35,1.12,.8)); return svg(diner(sip=t<kp)+mi+m+cups(4,0)+taped(590,1330)+tabletop(),top=ck,cam=zoom(cx,1010,z,540,850),**c)
+        cx=key(t,680,(q23-.05,430,.22),(kp-.05,680,.22),(w_-.05,430,.22),(wm+.35,540,.6)); z=key(t,1.25,(wm+.35,1.12,.8)); return svg(diner(sip=t<q23,tilt=key(t,0,(kp+.4,7,.5),(w_+1.4,-5,.6)))+mi+m+cups(4,0)+taped(590,1330)+tabletop(),top=ck,cam=zoom(cx,1010,z,540,850),**c)
     if t<al:
         off=t-flip; gone=off>=0; dk=0 if not gone else .93 if off<.30 else .20*(1-s5((off-.3)/1.0))
         if not gone:
             n=sum(t>=a-.03 for _,a,_ in ws) if t>=ch else 0; pa=ws[n-1][1]-.03 if n else 0; hit=max(0,1-(t-pa)/.12) if n else 0
             mi=mi_(mouth=say(t,mk['n6b'],'open','ah') if t>=ch else say(t,mk['n6a'],'flat','flat'),turn=.75,lx=.95,ly=-.3,o=1.12 if t>=ch else blink(t,[six+.9])*1.05,by=-10,bq=key(t,6,(ch,-5,.15)),rot=(3 if n%2 else -2) if n else 1,extra=stick())
             m=mx(mt=.75,ml=.95,mv=.1,mm='flat' if t<ch else 'small',mo=1.06,mb=-9,mq=6,mr=1)
-            z=1.1 if not n else 1.1+.10*n+.03*hit; return svg(diner(sip=0)+mi+m+cups(4,0)+taped(590,1330,jx=3*math.sin(t*40)*(t>ch))+tabletop(),top=ck,cam=zoom(560+14*n,1000+4*n,z,540,850),**c)
+            z=1.1 if not n else 1.1+.10*n+.03*hit; return svg(diner(sip=0,tilt=key(t,-5,(ch-.4,6,.3)))+mi+m+cups(4,0)+taped(590,1330,jx=3*math.sin(t*40)*(t>ch))+tabletop(),top=ck,cam=zoom(560+14*n,1000+4*n,z,540,850),**c)
         sm_=off>.6
         if t>=nob: return svg(diner(0,1,cup=1)+mi_(mouth='none',turn=.3,lx=.2,ly=.6,o=1,by=-8,bq=5)+mx(mt=key(t,.5,(nob+.1,-.1,.4)),ml=key(t,.9,(nob+.1,-.1,.15)),mv=key(t,.1,(nob+.1,.85,.15)),mm=say(t,mk['q3b'],'flat','flat') if t<E('q3b')+.2 else 'frown',mo=.85*blink(t,[nob+.1]),mb=1,mq=8,mr=key(t,2,(nob+.2,8,.6)))+cups(4,0)+taped(590,1330,rip=s5((t-rip)/.14))+tabletop(),cam=zoom(key(t,430,(rip-.05,560,.12)),1000,key(t,1.42,(rip-.05,1.1,.12)),540,850),**c)
         if t>=who: 
