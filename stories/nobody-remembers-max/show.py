@@ -2,6 +2,18 @@
 import json,re,subprocess,math,numpy as np
 from open2 import s5,key,blink
 F=30; V='/home/user/out/voice/'; SR=48000
+HOUR=dict(zip('one two three four five six seven eight nine ten eleven twelve'.split(),range(1,13))); TENS=dict(ten=10,twenty=20,thirty=30,forty=40,fifty=50)
+def clocktime(ws):
+    """voices say "three oh three", captions show 3:03 (also "two fifty eight" -> 2:58). Only what is written changes."""
+    out=[];k=0; bare=lambda x:re.sub(r"[^a-z]",'',x[0].lower())
+    while k<len(ws):
+        w=[bare(x) for x in ws[k:k+3]]; ends=[x[0][-1] in '.,?!' for x in ws[k:k+3]]; m=None
+        if len(w)==3 and w[0] in HOUR and not ends[0] and not ends[1]:
+            if w[1] in('oh','o') and HOUR.get(w[2],99)<10: m=HOUR[w[2]]
+            elif w[1] in TENS and w[1]!='ten' and HOUR.get(w[2],99)<10: m=TENS[w[1]]+HOUR[w[2]]
+        if m is None: out.append(ws[k]); k+=1
+        else: out.append((f"{HOUR[w[0]]}:{m:02d}"+re.search(r'[^\w]*$',ws[k+2][0]).group(),ws[k][1],ws[k+2][2])); k+=3
+    return out
 class Track:
     def __init__(s,names): s.W0={n:json.load(open(V+n+'.words.json')) for n in names}; s.A={}
     def put(s,n,a): s.A[n]=a; return s
@@ -19,7 +31,7 @@ class Track:
     def captions(s,col):
         C=[]
         for n in s.A:
-            c=col.get(n,'#fff'); ws=s.words(n); out=[];cur=[]
+            c=col.get(n,'#fff'); ws=clocktime(s.words(n)); out=[];cur=[]
             for k,x in enumerate(ws):
                 cur.append(x)
                 if k==len(ws)-1 or x[0][-1] in '.,?!' or len(' '.join(q[0] for q in cur)+' '+ws[k+1][0])>19: out.append([cur[0][1],cur[-1][2],' '.join(q[0] for q in cur).replace('...','').replace("'",'’').replace('?!','?!'),c]); cur=[]
