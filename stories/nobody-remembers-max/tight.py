@@ -27,3 +27,5 @@ def tight(src,out,t0=0,t1=99,gap=.18):
 if __name__=='__main__':
     for n,g in dict(ma1=.1,xa1=.1,ma2=.1,ma3=.24,xa4=.2,xa6=.2,ia1=.14,xa7=.26,xa8=.24,ia2=.2,xa9=.3,wa1=.1,xb1=.1,xb2=.1,xb3=.24,xb4=.22,wa2=.1,xb5=.28).items(): tight(n,n+'z',gap=g)
     tight('xa2','xa2a',0,2.7,.16); tight('xa3','xa3a',0,2.15,.1); tight('xa2','xa2b',3.0,99,.1); tight('xa5','xa5b',4.0,99,.14)
+    for n in 'ca1 ca2 ca3 ca4 cb1 ca5 cb2'.split(): tight(n,n+'z',gap=.14)
+    ws=json.load(open(V+'t8.words.json')); a=[x[1] for x in ws if x[0].lower().startswith('so')][0]; tight('t8','t8so',a-.04,99,.16); tight('t7','t7z',gap=.12)
