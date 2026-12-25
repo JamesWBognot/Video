@@ -1,6 +1,6 @@
 """Places and props that arrive in episode 6: Mom's kitchen by day, two old memories, and the bathroom cup."""
 from props5 import *
-MS='#EDB493'; CD='#A8455A'
+MS='#EDB493'; CD='#A8455A'; MB='#823A5F'
 KP=parts()
 def kit(plates=0):
     """the kitchen in the morning. It runs past the frame on both sides"""
@@ -21,7 +21,14 @@ def sofa(tv=1):
     return f'<rect x="-500" y="-300" width="2100" height="2700" fill="#2E3560"/><rect x="-500" y="-300" width="2100" height="2700" fill="#6FA8E8" opacity="{.10+.12*tv:.2f}"/><rect x="130" y="260" width="300" height="230" fill="#E9DFCF" stroke="{INK}" stroke-width="8"/><path d="M150 470 L240 370 L310 430 L360 380 L410 470Z" fill="#7FA06A"/><circle cx="350" cy="320" r="24" fill="#FFD766"/>'
 def couch(): return f'<rect x="-60" y="980" width="1200" height="1300" rx="90" fill="#5E7A86" stroke="{INK}" stroke-width="9"/><path d="M540 1010V2000" stroke="#46606C" stroke-width="9"/><path d="M0 1050H480M600 1050H1080" stroke="#7E9AA6" stroke-width="13"/>'
 def tissue(x,y): return f'<g transform="translate({x} {y})"><path d="M-60 -40 C-70 -130 -10 -90 0 -150 C20 -100 70 -120 60 -40Z" fill="#fff" stroke="{INK}" stroke-width="7"/><rect x="-120" y="-44" width="240" height="140" rx="14" fill="#7FB8C4" stroke="{INK}" stroke-width="8"/></g>'
-def tear(x,y,u,k=1.): return f'<path d="M{x} {y+90*u:.0f} c-16 22 -18 40 0 42 c18 -2 16 -20 0 -42Z" transform="translate({x*(1-k):.0f} {(y+90*u)*(1-k):.0f}) scale({k})" fill="#9FD8F2" stroke="{INK}" stroke-width="4"/>' if 0<u<1 else ''
+def tear(x,y,u,k=1.):
+    """one tear, from the lower lid to the cheek. It swells, slides a short way and is gone"""
+    if not 0<u<1: return ''
+    z=k*min(1,u/.2,(1-u)/.2); return f'<path d="M0 0 c-16 22 -18 40 0 42 c18 -2 16 -20 0 -42Z" transform="translate({x} {y+40*u:.0f}) scale({z:.2f})" fill="#9FD8F2" stroke="{INK}" stroke-width="4"/>'
+def limb(pts,col,w=100,join=0):
+    """an arm or leg with a real joint: straight, bent once, straight"""
+    d='M'+' L'.join(f'{x:.0f} {y:.0f}' for x,y in pts); a='fill="none" stroke-linejoin="round" stroke-linecap="round"'
+    return f'<path d="{d}" {a} stroke="{INK}" stroke-width="{w+16}"/><path d="{d}" {a} stroke="{col}" stroke-width="{w}"/>'+(f'<circle cx="{pts[0][0]:.0f}" cy="{pts[0][1]:.0f}" r="{w/2+10}" fill="{col}"/>' if join else '')
 def cereal(k=1.):
     """the commercial"""
     return f'<rect x="-500" y="-400" width="2100" height="2800" fill="#1B1C33"/><rect x="70" y="420" width="940" height="860" rx="60" fill="#2B2D48" stroke="{INK}" stroke-width="10"/><rect x="120" y="470" width="840" height="700" rx="40" fill="#FFE9A8"/><path d="M120 1010 H960 V1130 Q960 1170 920 1170 H160 Q120 1170 120 1130Z" fill="#F2B964"/><g transform="translate(400 860)"><path d="M-130 -270 H130 V170 H-130Z" fill="#D9473F" stroke="{INK}" stroke-width="9"/><text y="-170" text-anchor="middle" font-family="PX" font-size="64" fill="#fff">LONELY</text><text y="-108" text-anchor="middle" font-family="PX" font-size="64" fill="#FFD766">LOOPS</text><circle cy="24" r="70" fill="#F2B93B" stroke="{INK}" stroke-width="8"/><circle cy="24" r="26" fill="#D9473F" stroke="{INK}" stroke-width="7"/></g><g transform="translate(740 960) scale({k*1.5:.2f})"><circle r="70" cy="-20" fill="#F2B93B" stroke="{INK}" stroke-width="9"/><circle r="20" cy="-34" fill="#FFE9A8" stroke="{INK}" stroke-width="7"/><path d="M-34 -40v.1M34 -40v.1" stroke="{INK}" stroke-width="15"/><path d="M-22 22 Q0 4 22 22" stroke="{INK}" stroke-width="8" fill="none"/><path d="M-34 -20 q-10 18 0 24 q10 -6 0 -24Z" fill="#7FC7EC"/></g>'
@@ -31,14 +38,18 @@ def rainy(t,front=0,wet=1):
     q=(t*170)%620; hs=''.join(f'<path d="M{x-q:.0f} 900 L{x+170-q:.0f} 760 L{x+340-q:.0f} 900 V1500 H{x-q:.0f}Z" fill="#2B335F" stroke="{INK}" stroke-width="7"/><rect x="{x+70-q:.0f}" y="980" width="76" height="110" fill="#FFD27A"/><rect x="{x+200-q:.0f}" y="980" width="76" height="110" fill="#FFD27A"/>' for x in range(-620,1900,620))+''.join(f'<path d="M{x-q:.0f} 1500V620 q0 -60 70 -60" stroke="{INK}" stroke-width="24" fill="none"/><path d="M{x-q:.0f} 1500V620 q0 -60 70 -60" stroke="#59628C" stroke-width="12" fill="none"/><circle cx="{x+84-q:.0f}" cy="580" r="34" fill="#FFE6A6" stroke="{INK}" stroke-width="6"/><circle cx="{x+84-q:.0f}" cy="580" r="190" fill="#FFE6A6" opacity=".13"/>' for x in range(-150,2000,620))
     return f'<rect x="-500" y="-400" width="2100" height="2800" fill="#39426F"/>{hs}<rect x="-500" y="1500" width="2100" height="1000" fill="#4D5680"/><path d="M-500 1500H1600" stroke="{INK}" stroke-width="8"/>'+''.join(f'<ellipse cx="{(x-t*170)%1700-300:.0f}" cy="{y}" rx="{w}" ry="{w*.16:.0f}" fill="#7E8BBE" opacity=".6"/>' for x,y,w in ((100,1640,150),(700,1760,210),(1300,1660,170)) if wet)
 def carried(t,wet=1,**k):
-    """Mom with Max at six on her back. One shoe"""
-    b=9*abs(math.sin(t*4.6)); q=parts(**{**dict(mm='frown',mt=.4,ml=.6,mr=14,mq=8,mb=0,mo=.8),**k}); s=.74
-    kid='<clipPath id="kcb"><rect x="0" y="0" width="1600" height="1400"/></clipPath><g clip-path="url(#kcb)">'+P(q.max_body.replace('1540','2300').replace('1550','2300'),.46,455,470)+f'</g><ellipse cx="620" cy="1400" rx="140" ry="84" fill="#4A5570" stroke="{INK}" stroke-width="8"/>'+P(q.max_head,s,366,166)
-    mo=mom_(500,170,wm='soft',wt=.75,wl=.9,wv=-.1,wr=3,wo=.9,wq=4,wb=-3)
-    leg=lambda x,y,sh_:arm(f'M{x} {y} C{x-10} {y+90} {x-60} {y+120} {x-90} {y+230}','#4A5570',84)+(g(shoe(0,0,0,1.0),f'translate({x-116} {y+290})  scale(-1 1)') if sh_ else f'<path d="M{x-140} {y+206} C{x-110} {y+196} {x-70} {y+206} {x-46} {y+226} L{x-62} {y+290} C{x-100} {y+340} {x-190} {y+346} {x-196} {y+306} C{x-196} {y+280} {x-150} {y+280} {x-140} {y+206}Z" fill="#fff" stroke="{INK}" stroke-width="8"/><path d="M{x-138} {y+236}L{x-62} {y+262}M{x-142} {y+258}L{x-68} {y+284}" stroke="#D9473F" stroke-width="9"/>')
-    arms=arm('M700 1130 C640 1200 560 1230 470 1220',MC,74)+fist(446,1216,-90,MSK,.70)
-    hold=arm('M790 1230 C860 1400 760 1500 560 1470',CD,100)+fist(530,1466,-80,MS,HAND['mom'])
-    return g(kid,f'translate(120 {-b:.0f})')+g(mo+arms+leg(560,1390,0)+hold+leg(800,1400,1),f'translate(0 {-b:.0f})')
+    """Mom with Max at six on her back: his arms round her neck, her hands under his knees, one shoe"""
+    b=9*abs(math.sin(t*4.6)); q=parts(**{**dict(mm='frown',mt=.5,ml=.6,mv=.3,mr=-7,mq=8,mb=0,mo=.72),**k}); J='#4A5570'; J2='#3C465F'
+    kid=P(q.max_body.replace('1540','2300').replace('1550','2300'),.46,612,533); kid='<clipPath id="kcb"><rect x="0" y="0" width="1600" height="1335"/></clipPath><g clip-path="url(#kcb)">'+kid+'</g>'
+    head_=P(q.max_head,.72,525,272)
+    mo=mom_(500,0,wm='soft',wt=.75,wl=.9,wv=-.1,wr=3,wo=.9,wq=4,wb=-3)
+    sock=f'<path d="M172 1500 L262 1500 L256 1590 C250 1640 120 1650 112 1606 C112 1576 168 1570 172 1500Z" fill="#fff" stroke="{INK}" stroke-width="8"/><path d="M174 1520H258M172 1546H256" stroke="#D9473F" stroke-width="10"/>'
+    far=limb([(330,1300),(218,1318),(216,1480)],J2,88)+sock
+    near=limb([(880,1318),(640,1300),(646,1500)],J,96)+g(shoe(0,0,0,.92),'translate(622 1560) scale(-1 1)')
+    farA='<clipPath id="mfr"><path d="M560 1000 L470 1036 L396 1068 L322 1140 L256 1300 V1500 H900 V1000Z"/></clipPath><g clip-path="url(#mfr)">'+arm('M270 1020 C340 1120 420 1170 480 1196','#8A6038',68)+'</g>'+fist(498,1204,-60,MSK,.66)
+    nearA=arm('M832 1106 C780 1034 660 1080 560 1180',MC,72,1)+fist(544,1200,60,MSK,.68,-1)
+    hold=limb([(706,1222),(800,1420),(690,1420)],MB,98,1)+fist(646,1412,-80,MS,HAND['mom'])
+    return g(g(far+kid,'')+mo+near+farA+nearA+hold+fist(226,1410,80,MS,HAND['mom']*.92,-1)+head_,f'translate(20 {-110-b:.0f})')
 def plateset(x,y,k=1.,food=0):
     f='<path d="M-110 -10 C-120 -70 -40 -96 0 -80 C60 -100 120 -60 104 0Z" fill="#C98439" stroke="%s" stroke-width="8"/><circle cx="60" cy="40" r="26" fill="#7DB84F" stroke="%s" stroke-width="6"/><circle cx="20" cy="66" r="26" fill="#7DB84F" stroke="%s" stroke-width="6"/>'%(INK,INK,INK) if food else ''
     return f'<g transform="translate({x} {y}) scale({k})"><circle r="210" fill="#F7F3EA" stroke="{INK}" stroke-width="9"/><circle r="150" fill="none" stroke="#C9D6E0" stroke-width="9"/>{f}<path d="M-270 -150 V-60 M-300 -150V-90Q-270 -50 -240 -90V-150 M-270 -60 V160" stroke="{INK}" stroke-width="26" fill="none"/><path d="M-270 -150 V-60 M-300 -150V-90Q-270 -50 -240 -90V-150 M-270 -60 V160" stroke="#C4CCD8" stroke-width="13" fill="none"/><path d="M270 160 V-150 C310 -100 306 -20 276 10" stroke="{INK}" stroke-width="26" fill="none"/><path d="M270 160 V-150 C310 -100 306 -20 276 10" stroke="#C4CCD8" stroke-width="13" fill="none"/></g>'
@@ -48,25 +59,30 @@ def bathroom():
 def counter(y=1430): return f'<rect x="-500" y="{y}" width="2100" height="1000" fill="#F4EFE4"/><path d="M-500 {y}H1600" stroke="{INK}" stroke-width="9"/><path d="M-500 {y+60}H1600" stroke="#D5CBB6" stroke-width="16"/>'
 def brush(x,y,rot,c,c2,k=1.,L=620,old=0,name='',dino=0):
     """a toothbrush, bristles up. L is the length of its handle"""
-    b='M-46 0 V-78 H46 V0' if not old else 'M-46 0 C-60 -30 -84 -50 -90 -70 L-52 -66 L-34 -86 L-8 -68 L14 -88 L38 -66 L78 -78 C76 -50 56 -24 46 0'
+    if old: br=''.join(f'<path d="M{-42+14*i} 4 L{-42+14*i+a-9} {-h} L{-42+14*i+a+13} {-h-4} L{-22+14*i} 4Z" fill="{'#EFEAD8' if i%2 else '#D9D2BA'}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>' for i,(a,h) in enumerate(((-34,52),(-20,68),(-10,60),(4,74),(16,62),(34,54))))
+    else: br=''.join(f'<rect x="{-46+18.4*i:.1f}" y="-64" width="18.4" height="68" fill="{'#fff' if i%2==0 else '#CFE0EE'}" stroke="{INK}" stroke-width="5"/>' for i in range(5))
     d=f'<path d="M-30 {L-250} m-18 -14 C-32 {L-284} -22 {L-298} -4 {L-298} C10 {L-298} 14 {L-314} 14 {L-334} C14 {L-356} 44 {L-356} 46 {L-338} C46 {L-326} 32 {L-324} 30 {L-322} C32 {L-300} 34 {L-284} 28 {L-266} V{L-242} H14 V{L-260} H-10 V{L-242} H-24 V{L-262}Z" fill="{c2}" stroke="{INK}" stroke-width="5"/><path d="M30 {L-341}v.1" stroke="{INK}" stroke-width="9"/>' if dino else ''
     n=f'<g transform="translate(0 {L-120}) rotate(-4)"><rect x="-62" y="-52" width="124" height="104" rx="6" fill="#FFF3C8" stroke="{INK}" stroke-width="6"/><text y="34" text-anchor="middle" font-family="MH" font-size="96" fill="#55555F">{name}</text></g>' if name else ''
-    return f'<g transform="translate({x} {y}) rotate({rot}) scale({k})"><g transform="translate(-44 {60}) rotate(-90)"><path d="{b}Z" fill="{"#E8E4D4" if old else "#fff"}" stroke="{INK}" stroke-width="7"/><path d="M-18 -10V-60M16 -10V-60" stroke="#B9C7D2" stroke-width="6"/></g><path d="M-44 0 Q-44 -26 -14 -26 H8 Q36 -26 36 4 V124 C36 170 30 180 30 230 V{L-20} Q30 {L+16} 0 {L+16} Q-32 {L+16} -32 {L-20} V230 C-32 180 -44 170 -44 124Z" fill="{c}" stroke="{INK}" stroke-width="8"/><path d="M12 240V{L-40}" stroke="{c2}" stroke-width="12"/>{d}{n}</g>'
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({k})"><g transform="translate(-44 {60}) rotate(-90)">{br}</g><path d="M-44 0 Q-44 -26 -14 -26 H8 Q36 -26 36 4 V124 C36 170 30 180 30 230 V{L-20} Q30 {L+16} 0 {L+16} Q-32 {L+16} -32 {L-20} V230 C-32 180 -44 170 -44 124Z" fill="{c}" stroke="{INK}" stroke-width="8"/><path d="M12 240V{L-40}" stroke="{c2}" stroke-width="12"/>{d}{n}</g>'
 def cupset(n=3,lift=0,x=540,y=1430,glow=0):
     """the cup by the sink. lift pulls the smallest one out"""
-    a=brush(x-86,y-760,-9,'#C76A86','#F0A9BC',.98,690) if n>0 else ''; b=brush(x+92,y-790,9,'#4C6E9E','#8FB2DC',.98,700) if n>1 else ''
-    c=brush(x+6,y-590-560*lift,-2-4*lift,'#8FA78C','#C4D3B8',.80,560,1,'S' if lift>.02 else '',1) if n>2 else ''
+    a=brush(x-150,y-750,-13,'#C76A86','#F0A9BC',.98,690) if n>0 else ''; b=g(brush(0,0,-13,'#4C6E9E','#8FB2DC',.98,700),f'translate({x+150} {y-770}) scale(-1 1)') if n>1 else ''
+    c=brush(x+6,y-610-560*lift,-2-4*lift,'#8FA78C','#C4D3B8',.80,560,1,'S',1) if n>2 else ''
     gl=f'<defs><radialGradient id="cgl"><stop offset="0" stop-color="#FFF3C8"/><stop offset="1" stop-color="#FFF3C8" stop-opacity="0"/></radialGradient></defs><circle cx="{x}" cy="{y-480}" r="620" fill="url(#cgl)" opacity="{glow:.2f}"/>' if glow else ''
     return gl+a+b+c+f'<path d="M{x-190} {y-330} H{x+190} L{x+160} {y+4} H{x-160}Z" fill="#F7F3EA" stroke="{INK}" stroke-width="10"/><path d="M{x-182} {y-230} H{x+182} L{x+172} {y-130} H{x-172}Z" fill="#E9A24C"/><path d="M{x-150} {y-300} L{x-132} {y-30}" stroke="#fff" stroke-width="16"/>'
+def mia_arm(k,x,y,rot):
+    """Mia's own forearm from the elbow, with his name on it"""
+    return g(armtop(330,0,0,1.).replace('M-700 -96 H-230 V96 H-700Z','M-330 -96 H-230 V96 H-330 A96 96 0 0 1 -330 -96Z'),f'translate({x} {y}) rotate({rot:.1f}) scale({k})')
 def sinkarm(t,x=540,y=980):
     """Mia's arm under the tap, and a name that will not come off"""
-    s=34*math.sin(t*9); bub=''.join(f'<circle cx="{620+90*math.cos(i*2.1)+s*.6:.0f}" cy="{900+70*math.sin(i*1.7):.0f}" r="{22+i%3*12}" fill="#fff" fill-opacity=".85" stroke="#A9CBE0" stroke-width="5"/>' for i in range(7))
-    return bathroom()+f'<rect x="-500" y="1200" width="2100" height="1300" fill="#F4F6FA" stroke="{INK}" stroke-width="9"/><ellipse cx="540" cy="1290" rx="620" ry="90" fill="#D9E6EE" stroke="{INK}" stroke-width="8"/><path d="M880 1240 V640 Q880 500 740 500 Q620 500 620 610 V660" fill="none" stroke="{INK}" stroke-width="96"/><path d="M880 1240 V640 Q880 500 740 500 Q620 500 620 610 V660" fill="none" stroke="#C4CCD8" stroke-width="76"/><path d="M620 680 V1280" stroke="#9FD8F2" stroke-width="54" opacity=".75"/>'+armtop(500,960,-6,1.24)+bub+g(f'<rect x="-120" y="-60" width="240" height="120" rx="50" fill="#F7A9BC" stroke="{INK}" stroke-width="9"/><path d="M-70 -20H50" stroke="#fff" stroke-width="13"/>'+fist(20,-60,10,SKM,1.35),f'translate({640+s:.0f} 850) rotate(-8)')
-
+    s=30*math.sin(t*9); tap='M880 1190 V640 Q880 500 750 500 Q620 500 620 610 V660'
+    bub=''.join(f'<circle cx="{a+s*.5:.0f}" cy="{b}" r="{r}" fill="#fff" fill-opacity=".9" stroke="#A9CBE0" stroke-width="5"/>' for a,b,r in ((640,880,26),(690,862,38),(752,872,24),(800,1040,30),(660,1054,22),(850,1064,20),(910,850,18)))
+    drip=''.join(f'<circle cx="{a}" cy="{1090+(t*420+c)%190:.0f}" r="{r}" fill="#fff" fill-opacity=".9" stroke="#A9CBE0" stroke-width="5"/>' for a,c,r in ((560,0,16),(650,90,20)))
+    return bathroom()+f'<rect x="-500" y="1180" width="2100" height="1300" fill="#F4F6FA" stroke="{INK}" stroke-width="9"/><path d="{tap}" fill="none" stroke="{INK}" stroke-width="96"/><path d="{tap}" fill="none" stroke="#C4CCD8" stroke-width="76"/><rect x="800" y="1160" width="160" height="50" rx="20" fill="#AEB8C8" stroke="{INK}" stroke-width="9"/><ellipse cx="520" cy="1330" rx="600" ry="96" fill="#D9E6EE" stroke="{INK}" stroke-width="8"/><path d="M620 668 V1330" stroke="#9FD8F2" stroke-width="54" opacity=".8"/>'+drip+armtop(470,960,-5,1.24)+bub+limb([(1010,2300),(930,1420),(800+s,1150)],JK,118)+f'<g transform="translate({760+s:.0f} 960)"><rect x="-100" y="-62" width="200" height="124" rx="36" fill="#F7A9BC" stroke="{INK}" stroke-width="9"/><path d="M-60 -28H30" stroke="#fff" stroke-width="13"/></g>'+limb([(800+s,1130),(790+s,1070)],SKM,92)+fist(784+s,1020,0,SKM,1.3,-1)
 def fallen(**k):
     """Max at six, sitting on the pavement with a scraped knee"""
-    q=parts(**k); leg=lambda d,c:f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="136"/><path d="{d}" fill="none" stroke="{c}" stroke-width="118"/>'
-    body='<clipPath id="fcb"><rect x="0" y="0" width="1600" height="1640"/></clipPath><g clip-path="url(#fcb)">'+P(q.max_body.replace('1540','2300').replace('1550','2300'),.56,360,560)+'</g>'
-    far=leg('M600 1650 C700 1500 760 1450 830 1500 C880 1560 890 1660 890 1730','#3C465F')+g(shoe(0,0,0,.95),'translate(930 1760)')
-    near=leg('M500 1670 C600 1500 660 1420 730 1470 C780 1540 780 1690 775 1770','#4A5570')+f'<circle cx="716" cy="1462" r="56" fill="{MSK}" stroke="{INK}" stroke-width="7"/><path d="M684 1448l60 20M690 1478l44 12M706 1432l30 14" stroke="#C8433C" stroke-width="11"/>'+g(shoe(0,0,0,1.0),'translate(815 1800)')
-    return far+body+f'<ellipse cx="530" cy="1690" rx="180" ry="96" fill="#4A5570" stroke="{INK}" stroke-width="9"/>'+near+arm('M690 1270 C780 1310 800 1360 790 1400',MC,72)+fist(780,1416,-30,MSK,.72)+P(q.max_head,.90,240,228)
+    q=parts(**k); J='#4A5570'
+    body='<clipPath id="fcb"><rect x="0" y="0" width="1600" height="1690"/></clipPath><g clip-path="url(#fcb)">'+P(q.max_body.replace('1540','2300').replace('1550','2300'),.56,360,560)+'</g>'
+    far=limb([(600,1640),(850,1450),(900,1700)],'#3C465F',112)+g(shoe(0,0,0,.95),'translate(925 1752)')
+    near=limb([(470,1690),(740,1450),(778,1730)],J,122)+f'<ellipse cx="738" cy="1448" rx="50" ry="46" fill="{MSK}" stroke="{INK}" stroke-width="7"/><path d="M712 1434l50 16M716 1462l40 10M734 1418l24 12" stroke="#C8433C" stroke-width="10"/>'+g(shoe(0,0,0,1.0),'translate(806 1790)')
+    return far+body+near+limb([(604,1270),(566,1420),(672,1432)],MC,74,1)+fist(690,1430,80,MSK,.72)+P(q.max_head,.90,240,228)
