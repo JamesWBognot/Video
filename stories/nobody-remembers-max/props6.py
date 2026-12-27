@@ -29,6 +29,17 @@ def limb(pts,col,w=100,join=0):
     """an arm or leg with a real joint: straight, bent once, straight"""
     d='M'+' L'.join(f'{x:.0f} {y:.0f}' for x,y in pts); a='fill="none" stroke-linejoin="round" stroke-linecap="round"'
     return f'<path d="{d}" {a} stroke="{INK}" stroke-width="{w+16}"/><path d="{d}" {a} stroke="{col}" stroke-width="{w}"/>'+(f'<circle cx="{pts[0][0]:.0f}" cy="{pts[0][1]:.0f}" r="{w/2+10}" fill="{col}"/>' if join else '')
+SHO=dict(max=(-205,166,1275,1275),mom=(-160,186,1290,1262),sam=(-178,180,1290,1290),sheriff=(-190,186,1245,1245),mia=(-150,150,1420,1420))
+def reach(who,x,shift,side,hx,hy,col,w=104,bend=0):
+    """one arm, from that person's own shoulder to a hand at (hx,hy). It never gets longer than a real arm: past that the hand stops short.
+    x and shift are the ones the person was drawn with; side -1 is the shoulder on our left. Returns the sleeve and where the hand ended up"""
+    q=SHO[who]; sx,sy=x+q[side>0],q[2+(side>0)]+shift; return reach_(sx,sy,side,hx,hy,col,w,bend)
+def reach_(sx,sy,side,hx,hy,col,w=104,bend=0):
+    U=295.; dx,dy=hx-sx,hy-sy; d=max(1.,math.hypot(dx,dy))
+    if d>1.96*U: k=1.96*U/d; hx,hy=sx+dx*k,sy+dy*k; dx,dy,d=dx*k,dy*k,d*k
+    h=min(190.,math.sqrt(max(0,U*U-d*d/4))); mx,my=(sx+hx)/2,(sy+hy)/2; nx,ny=-dy/d,dx/d      # a deeply bent arm points at us, so it is drawn shorter
+    if (bend*nx if bend else side*nx+ny)<0: nx,ny=-nx,-ny
+    return limb([(sx,sy),(mx+nx*h,my+ny*h),(hx,hy)],col,w,1),hx,hy
 def cereal(k=1.):
     """the commercial"""
     return f'<rect x="-500" y="-400" width="2100" height="2800" fill="#1B1C33"/><rect x="70" y="420" width="940" height="860" rx="60" fill="#2B2D48" stroke="{INK}" stroke-width="10"/><rect x="120" y="470" width="840" height="700" rx="40" fill="#FFE9A8"/><path d="M120 1010 H960 V1130 Q960 1170 920 1170 H160 Q120 1170 120 1130Z" fill="#F2B964"/><g transform="translate(400 860)"><path d="M-130 -270 H130 V170 H-130Z" fill="#D9473F" stroke="{INK}" stroke-width="9"/><text y="-170" text-anchor="middle" font-family="PX" font-size="64" fill="#fff">LONELY</text><text y="-108" text-anchor="middle" font-family="PX" font-size="64" fill="#FFD766">LOOPS</text><circle cy="24" r="70" fill="#F2B93B" stroke="{INK}" stroke-width="8"/><circle cy="24" r="26" fill="#D9473F" stroke="{INK}" stroke-width="7"/></g><g transform="translate(740 960) scale({k*1.5:.2f})"><circle r="70" cy="-20" fill="#F2B93B" stroke="{INK}" stroke-width="9"/><circle r="20" cy="-34" fill="#FFE9A8" stroke="{INK}" stroke-width="7"/><path d="M-34 -40v.1M34 -40v.1" stroke="{INK}" stroke-width="15"/><path d="M-22 22 Q0 4 22 22" stroke="{INK}" stroke-width="8" fill="none"/><path d="M-34 -20 q-10 18 0 24 q10 -6 0 -24Z" fill="#7FC7EC"/></g>'

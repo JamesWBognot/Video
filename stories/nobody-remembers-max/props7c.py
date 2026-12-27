@@ -38,10 +38,10 @@ def mirror(inside,x=130,y=150,w=820,h=1300):
     return bathroom()+f'<clipPath id="mir"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="60"/></clipPath><g clip-path="url(#mir)"><rect x="-500" y="-400" width="2100" height="2800" fill="#D7EEEA"/>{inside}<path d="M{x+60} {y+420} L{x+400} {y-20}M{x+60} {y+560} L{x+520} {y-20}" stroke="#fff" stroke-width="26" opacity=".35"/></g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="60" fill="none" stroke="{INK}" stroke-width="46"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="60" fill="none" stroke="#F4EFE4" stroke-width="28"/>'
 def hiding(x,shift=0,y=0,**k):
     """Sam with his notebook up in front of his face"""
-    f=g(samsbook(0,0,.46),f'translate(352 {960+y}) rotate(-3)')+limb([(60,2500),(20,1500),(180,1150+y)],HOGS,104)+limb([(660,2500),(700,1500),(520,1140+y)],HOG,104)+fist(206,1100+y,70,SKG,.96)+fist(500,1090+y,-70,SKG,.96,-1)
+    f=g(samsbook(0,0,.46),f'translate(352 {960+y}) rotate(-3)')+reach_(176,1256,-1,200,1110+y,HOGS)[0]+reach_(536,1256,1,506,1100+y,HOG)[0]+fist(206,1100+y,70,SKG,.96)+fist(500,1090+y,-70,SKG,.96,-1)
     return sam_(x,shift,col=0,book=0,front=f,**k)
 def brushing(x,t,shift=0,**k):
     """Sam, brushing his teeth, entirely at home"""
     d=14*math.sin(t*16) if k.pop('go',1) else 0
-    f=g(brush(0,0,0,'#8FA78C','#C4D3B8',.62,560,1,'S',1),f'translate({318+d:.0f} 1002) rotate(-62)')+limb([(740,2500),(760,1560),(640+d,1240)],mix(HOG,'#5FA08C',1),104)+fist(560+d,1158,-60,SKS,.98)+''.join(f'<circle cx="{318+a}" cy="{1010+b}" r="{r}" fill="#fff" stroke="#BFD8E0" stroke-width="4"/>' for a,b,r in ((-20,6,15),(4,16,18),(24,6,13)))
+    f=g(brush(0,0,0,'#8FA78C','#C4D3B8',.62,560,1,'S',1),f'translate({318+d:.0f} 1002) rotate(-62)')+reach_(536,1256,1,566+d,1172,mix(HOG,'#5FA08C',1))[0]+fist(560+d,1158,-60,SKS,.98)+''.join(f'<circle cx="{318+a}" cy="{1010+b}" r="{r}" fill="#fff" stroke="#BFD8E0" stroke-width="4"/>' for a,b,r in ((-20,6,15),(4,16,18),(24,6,13)))
     return sam_(x,shift,book=0,front=f,**k)

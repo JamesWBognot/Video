@@ -42,8 +42,8 @@ def sam_(x,shift=0,front='',col=1.,wave=0,book=1,**k):
     bd=mias.hoodie('smo',HO,HS,sk,430,90).replace('1900','2600'); bd=g(bd,'translate(-430 -90)')
     hand=''
     if wave: # two fingers, the same as in the photo
-        hy=1090+500*(1-wave); hand=limb([(170,2500),(70,hy+330),(96,hy+90)],HS,104)+g(f'<path d="M-16 -20 L-46 -160 M24 -20 L52 -164" stroke="{INK}" stroke-width="52"/><path d="M-16 -20 L-46 -160 M24 -20 L52 -164" stroke="{sk}" stroke-width="38"/>'+fist(0,10,0,sk,.98),f'translate(100 {hy:.0f}) rotate(-6)')
-    bk=g(samsbook(0,0,.46),'translate(440 1420) rotate(-6)')+limb([(720,2500),(670,1800),(606,1560)],HO,104)+fist(560,1500,-60,sk,.96) if book else ''
+        hy=1090+500*(1-wave); hand=reach_(176,1256,-1,96,hy+70,HS)[0]+g(f'<path d="M-16 -20 L-46 -160 M24 -20 L52 -164" stroke="{INK}" stroke-width="52"/><path d="M-16 -20 L-46 -160 M24 -20 L52 -164" stroke="{sk}" stroke-width="38"/>'+fist(0,10,0,sk,.98),f'translate(100 {hy:.0f}) rotate(-6)')
+    bk=g(samsbook(0,0,.46),'translate(440 1420) rotate(-6)')+reach_(536,1256,1,566,1500,HO)[0]+fist(560,1500,-60,sk,.96) if book else ''
     return stand(x,shift,.98,355,bd+bk+hd+hand+front)
 def samsbook(x,y,k=1.): 
     return f'<g transform="translate({x} {y}) scale({k})"><rect x="-300" y="-390" width="640" height="800" rx="26" fill="#F7F1E0" stroke="{INK}" stroke-width="14"/><rect x="-330" y="-410" width="640" height="800" rx="30" fill="#3F5E57" stroke="{INK}" stroke-width="16"/><path d="M-250 -404V384" stroke="#2C443F" stroke-width="18"/><g transform="translate(26 -90) rotate(-4)"><rect x="-150" y="-126" width="300" height="252" rx="14" fill="#FFF3C8" stroke="{INK}" stroke-width="12"/><text y="82" text-anchor="middle" font-family="MH" font-size="232" fill="#55555F">S</text></g></g>'
