@@ -1,13 +1,13 @@
 """Episode 8: there's a boy in my bathroom. Starts mid-trouble; Mom can see Max and cannot notice Sam. Ends on a page that already says MIA."""
 from props8 import *; from show import *; import sys
-R=Track('ea1z eb0z eb2z ec1z ea2z ea3z ea4z eb3z ec2z da1z eb4z ec3z eb5z'.split()); A=R.A; E=R.end; at=R.at
+R=Track('ea1z eb0z eb2z ec1z ea2z ea3z ea4z ec4z eb3z ec2z da1z eb4z ec3z eb5z'.split()); A=R.A; E=R.end; at=R.at
 def after(n,p,k): R.put(n,E(p)+k)
 R.put('ea1z',.05); after('eb0z','ea1z',.15); after('eb2z','eb0z',.12); after('ec1z','eb2z',.3); after('ea2z','ec1z',.5); after('ea3z','ea2z',3.6); after('ea4z','ea3z',1.0)
-after('eb3z','ea4z',.75); after('ec2z','eb3z',.45); after('da1z','ec2z',1.55); after('eb4z','da1z',6.2); after('ec3z','eb4z',.7); after('eb5z','ec3z',.45); T=E('eb5z')+1.3
+after('ec4z','ea4z',.4); after('eb3z','ec4z',.5); after('ec2z','eb3z',.45); after('da1z','ec2z',1.55); after('eb4z','da1z',6.2); after('ec3z','eb4z',.7); after('eb5z','ec3z',.45); T=E('eb5z')+1.3
 GOLD,GRN='#FFD766','#9BE8C0'; C=R.captions({k:GOLD if k[:2]=='ea' else GRN if k[:2] in('ec','da') else '#fff' for k in A})
-mk={n:R.mouths(n,r) for n,r in (('ea1z','flat'),('ec1z','smile'),('ea2z','open'),('ea3z','soft'),('ea4z','none'),('eb3z','small'),('ec2z','soft'),('da1z','open'),('ec3z','smile'),('eb2z','flat'))}
+mk={n:R.mouths(n,r) for n,r in (('ea1z','flat'),('ec1z','smile'),('ea2z','open'),('ea3z','soft'),('ea4z','none'),('eb3z','small'),('ec2z','soft'),('ec4z','soft'),('da1z','open'),('ec3z','smile'),('eb2z','flat'))}
 def zoom(x,y,z,sx=540,sy=800): return (x-sx/z,y-sy/z,z)
-ins=A['eb0z']-.08; two=at('eb2z',"there's")-.06; rel=A['ec1z']-.1; burst=A['ea2z']-.22; hands=E('ea2z')+.25; wave=hands+1.0; wet=wave+1.35; give=A['ea3z']-.35; gone=A['ea4z']-.75; how=A['eb3z']-.3; seven=A['ec2z']-.35; siren=E('ec2z')+.65; runs=E('da1z')+.12
+ins=A['eb0z']-.08; two=at('eb2z',"there's")-.06; rel=A['ec1z']-.1; burst=A['ea2z']-.22; hands=E('ea2z')+.25; wave=hands+1.0; wet=wave+1.35; give=A['ea3z']-.35; gone=A['ea4z']-.75; sees=A['ec4z']-.2; how=A['eb3z']-.3; seven=A['ec2z']-.35; siren=E('ec2z')+.65; runs=E('da1z')+.12
 grab=runs+1.3; lift=grab+.85; bald=lift+.75; off=bald+1.35; lone=A['eb4z']-.2; month=at('eb4z',"i'd")-.06; he=at('eb4z',"he'd")-.06; so=A['ec3z']-.35; told=A['eb5z']-.1; page=at('eb5z',"it's")-.08
 GRS,GRD='#5FA08C','#52777F'
 def street(dx=0,dy=-60): return g(morning(),f'translate({dx} {dy})')
@@ -47,12 +47,15 @@ def frame(t):
         hs=reach('sam',250,-20,-1,462,1410,GRD)[0]+reach('sam',250,-20,1,590,1400,GRS)[0]+palm(474,1350,-14,SKS,.9)+palm(596,1340,14,SKS,.9)
         tx=900-360*q; tw=towel(tx-10,1300,4,.9)+reach('mom',790,170,1,tx+50,1310,MB)[0]+fist(tx+40,1304,-60,MS,HAND['mom']) if t>=give else ''
         return svg(doorway()+mo+(reach('mom',790,170,1,985,1600,MB)[0]+plung(940,1240,-8,.9)+fist(980,1600,-20,MS,HAND['mom']) if t<give else '')+s+hs+dr+tw,cam=zoom(520,1010,1.05+.05*s5((t-give)/1.5),540,860),**c)
-    if t<how:                                                                        # who did I just give that to?
+    if t<sees:                                                                        # who did I just give that to?
         dn=gone+.35; mo=mom_(560,170,wm=say(t,mk['ea4z'],'none','none'),wt=key(t,.7,(dn,.1,.25),(at('ea4z','give'),.5,.25)),wl=key(t,.9,(dn-.03,.1,.1),(at('ea4z','give')-.03,.6,.1)),wv=key(t,0,(dn-.03,1.0,.1),(at('ea4z','give')-.03,.1,.1)),wr=key(t,-3,(dn,7,.3)),wo=blink(t,[dn,at('ea4z','give')]),wb=-9,wq=12)
         return svg(doorway()+mo+reach('mom',560,170,1,604,1452,MB)[0]+palm(600,1400,-24,MS,1.0),cam=zoom(560,1010,1.22+.06*(t-gone),540,860),**c)
+    if t<how:                                                                        # she sees me
+        lk=at('ec4z','just')-.1; s=sam_(540,-20,book=0,mouth=say(t,mk['ec4z'],'soft','soft'),turn=key(t,.5,(lk,-.6,.25)),lx=key(t,.8,(lk-.04,-.9,.1)),ly=0,o=blink(t,[lk])*.9,by=-5,rot=key(t,-2,(lk,3,.3)))
+        return svg(bathroom()+s+reach('sam',540,-20,1,610,1350,GRS)[0]+towel(590,1330,-5,.85)+fist(600,1336,-50,SKS,.98),cam=zoom(540,930,1.25+.03*(t-sees),540,830),**c)
     if t<seven:                                                                      # how long
         m=max__(300,170,mt=-.8,ml=-.95,mm=say(t,mk['eb3z'],'small','small'),mo=1.05,mb=-9,mq=11,mr=-2); s=sam_(770,-20,book=0,mouth='soft',turn=.2,lx=.1,ly=.7,o=.8,by=-3,rot=4,front='')
-        return svg(bathroom()+s+reach('sam',770,-20,-1,632,1400,GRD)[0]+reach('sam',770,-20,1,768,1400,GRS)[0]+towel(700,1330,-6,1.0)+fist(630,1390,60,SKS,.96)+fist(770,1390,-60,SKS,.96,-1)+m+B(300,738),cam=zoom(520,960,1.02+.04*(t-how),540,860),**c)
+        return svg(bathroom()+s+reach('sam',770,-20,1,840,1350,GRS)[0]+towel(820,1330,-5,.85)+fist(830,1336,-50,SKS,.98)+m+B(300,738),cam=zoom(520,960,1.02+.04*(t-how),540,860),**c)
     if t<siren:                                                                      # seven years
         s=sam_(540,-20,book=0,mouth=say(t,mk['ec2z'],'soft','soft'),turn=.35,lx=key(t,.1,(A['ec2z']-.1,.5,.12)),ly=key(t,.7,(A['ec2z']-.1,.05,.12)),o=blink(t,[E('ec2z')+.25])*.86,by=-4,rot=key(t,3,(A['ec2z'],-2,.4)))
         return svg(bathroom()+s,cam=zoom(540,850,1.45+.12*(t-seven),540,820),**c)
